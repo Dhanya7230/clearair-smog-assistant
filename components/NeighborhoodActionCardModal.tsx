@@ -10,11 +10,11 @@ import {
   AlertTriangle,
   ShieldCheck,
   Wind,
-  PhoneCall,
   Calendar,
 } from "lucide-react";
 import { AqiData } from "@/lib/ai/schemas";
 import { generateNeighborhoodCard } from "@/lib/domain/neighborhood-card";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 interface NeighborhoodActionCardModalProps {
   aqiData: AqiData | null;
@@ -22,22 +22,19 @@ interface NeighborhoodActionCardModalProps {
   onClose: () => void;
 }
 
+/**
+ * Shareable, printable Neighborhood Action Card modal displaying local AQI,
+ * top 3 community emissions actions, and household emergency safety checklist.
+ *
+ * @param props Modal open state, live AQI data, and close handler
+ */
 export function NeighborhoodActionCardModal({
   aqiData,
   isOpen,
   onClose,
 }: NeighborhoodActionCardModalProps) {
   const [copied, setCopied] = useState(false);
-
-  React.useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    if (isOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-      return () => window.removeEventListener("keydown", handleKeyDown);
-    }
-  }, [isOpen, onClose]);
+  const containerRef = useFocusTrap(isOpen, onClose);
 
   if (!isOpen || !aqiData) return null;
 
@@ -59,6 +56,7 @@ export function NeighborhoodActionCardModal({
 
   return (
     <div
+      ref={containerRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="card-modal-title"
@@ -69,7 +67,7 @@ export function NeighborhoodActionCardModal({
         <div className="no-print flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
           <span className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center space-x-2">
             <Share2 className="w-4 h-4 text-cyan-600" aria-hidden="true" />
-            <span>Community Action Hub & Printable Card</span>
+            <span>Community Action Hub &amp; Printable Card</span>
           </span>
           <div className="flex items-center space-x-2">
             <button
@@ -170,7 +168,7 @@ export function NeighborhoodActionCardModal({
                     <span className="text-xs font-bold text-slate-900 dark:text-white">
                       {idx + 1}. {action.title}
                     </span>
-                    <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                    <span className="text-[10px] font-semibold text-emerald-800 dark:text-emerald-400">
                       {action.targetEmissionImpact}
                     </span>
                   </div>

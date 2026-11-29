@@ -19,8 +19,9 @@ describe("Impact Calculator Domain Logic", () => {
 
   it("should accurately calculate single habit impact for daily, weekly, and monthly periods", () => {
     const habitId = "diy-corsi-rosenthal";
-    const habit = CORE_HABITS.find((h) => h.id === habitId)!;
+    const habit = CORE_HABITS.find((h) => h.id === habitId);
     expect(habit).toBeDefined();
+    if (!habit) return;
 
     const daily = calculateCumulativeImpact([habitId], "daily");
     expect(daily.days).toBe(1);

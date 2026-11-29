@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { AqiDashboard } from "@/components/AqiDashboard";
 import { HouseholdProfiler } from "@/components/HouseholdProfiler";
@@ -12,135 +12,47 @@ import {
   AccessibilityProvider,
   useAccessibilityAnnouncer,
 } from "@/components/AccessibilityAnnouncer";
-import {
-  UserProfile,
-  AqiData,
-  RecommendationsResponse,
-} from "@/lib/ai/schemas";
+import { UserProfile } from "@/lib/ai/schemas";
+import { useClearAirProfile } from "@/hooks/useClearAirProfile";
+import { useAqiData } from "@/hooks/useAqiData";
+import { useRecommendations } from "@/hooks/useRecommendations";
+import { useAdoptedHabits } from "@/hooks/useAdoptedHabits";
 
-const DEFAULT_PROFILE: UserProfile = {
-  cityName: "New Delhi",
-  latitude: 28.6139,
-  longitude: 77.209,
-  householdSize: 3,
-  vulnerableMembers: ["children", "asthma_respiratory"],
-  commuteMode: "drive_alone_petrol",
-  cookingFuel: "natural_gas",
-  ventilationSetup: "window_only",
-  budgetTier: "diy_ultra_low_cost",
-  homeType: "apartment_high_rise",
-  heatingType: "gas_furnace",
-};
-
+/**
+ * Main application dashboard view orchestrating profile, AQI metrics,
+ * AI recommendations, and interactive impact simulator.
+ */
 function ClearAirApp() {
-  const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
-  const [aqiData, setAqiData] = useState<AqiData | null>(null);
-  const [recommendations, setRecommendations] = useState<RecommendationsResponse | null>(null);
-  const [isLoadingAqi, setIsLoadingAqi] = useState<boolean>(true);
-  const [isLoadingRecommendations, setIsLoadingRecommendations] = useState<boolean>(false);
-  const [adoptedHabitIds, setAdoptedHabitIds] = useState<string[]>([
-    "shift-outdoor-exercise",
-    "diy-corsi-rosenthal",
-    "kitchen-exhaust-lid-cooking",
-  ]);
+  const { announce } = useAccessibilityAnnouncer();
+  const { profile, updateProfile, isInitialized } = useClearAirProfile();
+  const { aqiData, isLoadingAqi, loadAqi } = useAqiData(announce);
+  const { recommendations, isLoadingRecommendations, loadRecommendations } =
+    useRecommendations(announce);
+  const { adoptedHabitIds, toggleHabit } = useAdoptedHabits(announce);
 
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
 
-  const { announce } = useAccessibilityAnnouncer();
-
-  // Load profile and adopted habits from localStorage on mount
+  // Initial load after profile initialization from localStorage
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const storedProfile = localStorage.getItem("clearair_profile");
-        if (storedProfile) {
-          const parsed = JSON.parse(storedProfile);
-          setProfile((prev) => ({ ...prev, ...parsed }));
-        }
-
-        const storedHabits = localStorage.getItem("clearair_adopted_habits");
-        if (storedHabits) {
-          setAdoptedHabitIds(JSON.parse(storedHabits));
-        }
-      } catch {
-        // Fallback to defaults
-      }
-    }
-  }, []);
-
-  // Fetch AQI data
-  const loadAqi = useCallback(
-    async (lat: number, lon: number, cityName: string) => {
-      setIsLoadingAqi(true);
-      try {
-        const res = await fetch(
-          `/api/aqi?lat=${lat}&lon=${lon}&name=${encodeURIComponent(cityName)}`
-        );
-        if (res.ok) {
-          const data = (await res.json()) as AqiData;
-          setAqiData(data);
-          announce(
-            `Air quality data updated for ${data.locationName}. Current AQI is ${data.aqi}, ${data.categoryLabel}.`
-          );
-          return data;
-        }
-      } catch (err) {
-        console.error("Failed to load AQI:", err);
-      } finally {
-        setIsLoadingAqi(false);
-      }
-      return null;
-    },
-    [announce]
-  );
-
-  // Fetch Recommendations
-  const loadRecommendations = useCallback(
-    async (currentProfile: UserProfile, currentAqi: AqiData) => {
-      setIsLoadingRecommendations(true);
-      try {
-        const res = await fetch("/api/recommendations", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            profile: currentProfile,
-            aqiData: currentAqi,
-          }),
-        });
-
-        if (res.ok) {
-          const data = (await res.json()) as RecommendationsResponse;
-          setRecommendations(data);
-          announce("Personalized smog mitigation recommendations generated successfully.");
-        }
-      } catch (err) {
-        console.error("Failed to load recommendations:", err);
-      } finally {
-        setIsLoadingRecommendations(false);
-      }
-    },
-    [announce]
-  );
-
-  // Initial load
-  useEffect(() => {
+    if (!isInitialized) return;
     let isMounted = true;
+
     async function init() {
       const data = await loadAqi(profile.latitude, profile.longitude, profile.cityName);
       if (data && isMounted) {
         await loadRecommendations(profile, data);
       }
     }
+
     init();
     return () => {
       isMounted = false;
     };
-  }, [profile, loadAqi, loadRecommendations]);
+  }, [isInitialized, profile, loadAqi, loadRecommendations]);
 
-  // Handle profile update
   const handleProfileSubmit = async (updatedProfile: UserProfile) => {
-    setProfile(updatedProfile);
+    updateProfile(updatedProfile);
     const aqi = await loadAqi(
       updatedProfile.latitude,
       updatedProfile.longitude,
@@ -151,27 +63,6 @@ function ClearAirApp() {
     }
   };
 
-  // Toggle adopted habit
-  const handleToggleHabit = (habitId: string) => {
-    setAdoptedHabitIds((prev) => {
-      const exists = prev.includes(habitId);
-      const updated = exists ? prev.filter((id) => id !== habitId) : [...prev, habitId];
-      if (typeof window !== "undefined") {
-        try {
-          localStorage.setItem("clearair_adopted_habits", JSON.stringify(updated));
-        } catch {
-          // Safe storage
-        }
-      }
-      announce(
-        exists
-          ? "Habit removed from your impact plan."
-          : "Habit added to your impact plan. Simulator updated."
-      );
-      return updated;
-    });
-  };
-
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar
@@ -180,7 +71,11 @@ function ClearAirApp() {
         onOpenInfo={() => setIsAboutModalOpen(true)}
       />
 
-      <main id="main-content" tabIndex={-1} className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 focus:outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 focus:outline-none"
+      >
         {/* Section 1: Live AQI Dashboard */}
         <AqiDashboard aqiData={aqiData} isLoading={isLoadingAqi} />
 
@@ -196,13 +91,13 @@ function ClearAirApp() {
           recommendations={recommendations}
           isLoading={isLoadingRecommendations}
           adoptedHabitIds={adoptedHabitIds}
-          onToggleHabit={handleToggleHabit}
+          onToggleHabit={toggleHabit}
         />
 
         {/* Section 4: Interactive "What-If" Impact Simulator */}
         <ImpactCalculator
           adoptedHabitIds={adoptedHabitIds}
-          onToggleHabit={handleToggleHabit}
+          onToggleHabit={toggleHabit}
         />
       </main>
 
@@ -245,6 +140,9 @@ function ClearAirApp() {
   );
 }
 
+/**
+ * Root page component wrapped with Accessibility announcer provider.
+ */
 export default function Page() {
   return (
     <AccessibilityProvider>

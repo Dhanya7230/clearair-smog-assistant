@@ -1,10 +1,12 @@
 /**
  * Air Quality API Integration
- * Integrates Open-Meteo Air Quality API with 15-minute coordinate-rounded in-memory caching.
+ * Integrates Open-Meteo Air Quality API with coordinate-rounded in-memory caching.
  */
 
 import { AqiData, HourlyAqiItem } from "@/lib/ai/schemas";
 import { calculatePm25Aqi, getAqiCategory } from "@/lib/domain/aqi-standards";
+import { API_ENDPOINTS, CACHE_CONFIG, DIURNAL_FACTORS, SECURITY_CONFIG } from "@/lib/constants";
+import { logger } from "@/lib/logger";
 
 interface CacheEntry {
   data: AqiData;
@@ -12,15 +14,27 @@ interface CacheEntry {
 }
 
 const cache = new Map<string, CacheEntry>();
-const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 /**
  * Generates cache key by rounding latitude and longitude to 2 decimal places (~1.1 km precision)
+ *
+ * @param lat Decimal latitude
+ * @param lon Decimal longitude
+ * @returns Formatted cache key string
  */
 export function getCoordinatesCacheKey(lat: number, lon: number): string {
   return `${lat.toFixed(2)}_${lon.toFixed(2)}`;
 }
 
+/**
+ * Fetches real-time AQI and pollutant data for given coordinates.
+ * Leverages in-memory caching with 15-minute TTL and graceful regional fallback.
+ *
+ * @param latitude Decimal latitude
+ * @param longitude Decimal longitude
+ * @param locationName Display city name
+ * @returns Promise resolving to structured AqiData
+ */
 export async function fetchAqiData(
   latitude: number,
   longitude: number,
@@ -35,10 +49,10 @@ export async function fetchAqiData(
   }
 
   try {
-    const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=pm10,pm2_5,nitrogen_dioxide,ozone,us_aqi&hourly=pm10,pm2_5,nitrogen_dioxide,ozone,us_aqi&forecast_days=2&timezone=auto`;
+    const url = `${API_ENDPOINTS.OPEN_METEO_AIR_QUALITY}?latitude=${latitude}&longitude=${longitude}&current=pm10,pm2_5,nitrogen_dioxide,ozone,us_aqi&hourly=pm10,pm2_5,nitrogen_dioxide,ozone,us_aqi&forecast_days=2&timezone=auto`;
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
+    const timeout = setTimeout(() => controller.abort(), SECURITY_CONFIG.EXTERNAL_FETCH_TIMEOUT_MS);
 
     const response = await fetch(url, {
       signal: controller.signal,
@@ -79,7 +93,6 @@ export async function fetchAqiData(
     const no2 = Math.max(0, current.nitrogen_dioxide ?? 20);
     const o3 = Math.max(0, current.ozone ?? 30);
 
-    // Calculate EPA AQI if not provided directly
     const aqi =
       typeof current.us_aqi === "number" && current.us_aqi > 0
         ? Math.round(current.us_aqi)
@@ -87,7 +100,6 @@ export async function fetchAqiData(
 
     const categoryInfo = getAqiCategory(aqi);
 
-    // Parse hourly forecast (take next 24 data points)
     const hourly: HourlyAqiItem[] = [];
     if (json.hourly && Array.isArray(json.hourly.time)) {
       const times = json.hourly.time;
@@ -131,29 +143,32 @@ export async function fetchAqiData(
 
     cache.set(cacheKey, {
       data: aqiData,
-      expiresAt: now + CACHE_TTL_MS,
+      expiresAt: now + CACHE_CONFIG.AQI_TTL_MS,
     });
 
     return aqiData;
   } catch (err) {
-    console.warn("AQI fetch failed or timed out, using calibrated regional fallback:", err);
+    logger.warn("External AQI fetch failed or timed out, applying regional fallback", "AqiService");
     return getFallbackAqiData(latitude, longitude, locationName);
   }
 }
 
 /**
- * Calibrated regional fallback data when external air quality API is unreachable
+ * Calibrated regional fallback data when external air quality API is unreachable.
+ *
+ * @param latitude Decimal latitude
+ * @param longitude Decimal longitude
+ * @param locationName Display location name
+ * @returns Calibrated AqiData
  */
 export function getFallbackAqiData(
   latitude: number,
   longitude: number,
   locationName: string
 ): AqiData {
-  // Deterministic calculation based on latitude/longitude
   const seed = Math.abs(Math.sin(latitude * 12.9898 + longitude * 78.233) * 43758.5453);
   const normalized = seed - Math.floor(seed);
 
-  // Moderate to Unhealthy range representative of winter urban conditions
   const pm25 = Math.round((45 + normalized * 110) * 10) / 10;
   const pm10 = Math.round(pm25 * 1.6 * 10) / 10;
   const no2 = Math.round((28 + normalized * 35) * 10) / 10;
@@ -166,15 +181,14 @@ export function getFallbackAqiData(
   const baseTime = new Date();
   for (let i = 0; i < 24; i++) {
     const hourDate = new Date(baseTime.getTime() + i * 3600 * 1000);
-    // Typical diurnal inversion: peak at 8 AM and 9 PM, lowest at 2 PM
     const hourOfDay = hourDate.getHours();
     const diurnalFactor =
-      hourOfDay >= 6 && hourOfDay <= 9
-        ? 1.35
-        : hourOfDay >= 13 && hourOfDay <= 16
-        ? 0.72
-        : hourOfDay >= 20 && hourOfDay <= 23
-        ? 1.25
+      hourOfDay >= DIURNAL_FACTORS.MORNING_PEAK_START && hourOfDay <= DIURNAL_FACTORS.MORNING_PEAK_END
+        ? DIURNAL_FACTORS.MORNING_MULTIPLIER
+        : hourOfDay >= DIURNAL_FACTORS.MIDDAY_DIP_START && hourOfDay <= DIURNAL_FACTORS.MIDDAY_DIP_END
+        ? DIURNAL_FACTORS.MIDDAY_MULTIPLIER
+        : hourOfDay >= DIURNAL_FACTORS.EVENING_PEAK_START && hourOfDay <= DIURNAL_FACTORS.EVENING_PEAK_END
+        ? DIURNAL_FACTORS.EVENING_MULTIPLIER
         : 1.0;
 
     const hPm = Math.round(pm25 * diurnalFactor * 10) / 10;
@@ -204,4 +218,3 @@ export function getFallbackAqiData(
     hourly,
   };
 }
-

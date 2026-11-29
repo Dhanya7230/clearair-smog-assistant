@@ -4,6 +4,8 @@
  */
 
 import { CityGeocodeResult } from "@/lib/ai/schemas";
+import { API_ENDPOINTS, SECURITY_CONFIG } from "@/lib/constants";
+import { logger } from "@/lib/logger";
 
 export const CURATED_CITIES: CityGeocodeResult[] = [
   {
@@ -89,13 +91,18 @@ export const CURATED_CITIES: CityGeocodeResult[] = [
   },
 ];
 
+/**
+ * Searches for cities matching query string against curated records and Open-Meteo Geocoding API.
+ *
+ * @param query Search query string
+ * @returns Array of matching CityGeocodeResult items
+ */
 export async function searchCities(query: string): Promise<CityGeocodeResult[]> {
   const clean = query.trim().toLowerCase();
   if (!clean || clean.length < 2) {
     return CURATED_CITIES.slice(0, 5);
   }
 
-  // Check local curated cities first
   const matchedCurated = CURATED_CITIES.filter(
     (c) =>
       c.name.toLowerCase().includes(clean) ||
@@ -105,10 +112,10 @@ export async function searchCities(query: string): Promise<CityGeocodeResult[]> 
 
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
+    const timeout = setTimeout(() => controller.abort(), SECURITY_CONFIG.EXTERNAL_FETCH_TIMEOUT_MS);
 
     const res = await fetch(
-      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
+      `${API_ENDPOINTS.OPEN_METEO_GEOCODING}?name=${encodeURIComponent(
         clean
       )}&count=6&language=en&format=json`,
       {
@@ -142,7 +149,6 @@ export async function searchCities(query: string): Promise<CityGeocodeResult[]> 
           admin1: r.admin1,
         }));
 
-        // Combine unique results
         const combined = [...matchedCurated];
         for (const f of fetched) {
           if (!combined.some((c) => Math.abs(c.latitude - f.latitude) < 0.1 && Math.abs(c.longitude - f.longitude) < 0.1)) {
@@ -152,10 +158,9 @@ export async function searchCities(query: string): Promise<CityGeocodeResult[]> 
         return combined.slice(0, 8);
       }
     }
-  } catch {
-    // Graceful fallback to curated matches
+  } catch (err) {
+    logger.warn("Geocoding fetch failed or timed out, returning local matches", "GeocodingService");
   }
 
   return matchedCurated.length > 0 ? matchedCurated : CURATED_CITIES.slice(0, 5);
 }
-

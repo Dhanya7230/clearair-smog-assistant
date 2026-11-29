@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { fetchAqiData } from "@/lib/api/aqi";
+import { CACHE_CONFIG } from "@/lib/constants";
+import { logger } from "@/lib/logger";
 
 const AqiQuerySchema = z.object({
   lat: z.coerce.number().min(-90).max(90),
@@ -8,6 +10,13 @@ const AqiQuerySchema = z.object({
   name: z.string().optional().default("Selected Location"),
 });
 
+/**
+ * Handles GET requests to retrieve real-time air quality index data.
+ * Validates geographic coordinate inputs and returns cached or fetched AQI metrics.
+ *
+ * @param request NextRequest instance with query parameters `lat`, `lon`, and `name`
+ * @returns NextResponse with AqiData JSON or sanitized error response
+ */
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -23,7 +32,7 @@ export async function GET(request: NextRequest) {
           error: "Invalid coordinates",
           details: parsed.error.flatten().fieldErrors,
         },
-        { status: 400 }
+        { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -33,15 +42,14 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(aqiData, {
       status: 200,
       headers: {
-        "Cache-Control": "public, s-maxage=900, stale-while-revalidate=180",
+        "Cache-Control": `public, s-maxage=${CACHE_CONFIG.AQI_REVALIDATE_SECONDS}, stale-while-revalidate=180`,
       },
     });
   } catch (err) {
-    console.error("AQI API Route Error:", err);
+    logger.error("Error retrieving AQI data", "AqiAPI", err);
     return NextResponse.json(
-      { error: "Internal Server Error", message: "Failed to retrieve AQI data" },
-      { status: 500 }
+      { error: "Internal Server Error", message: "Failed to retrieve AQI data." },
+      { status: 500, headers: { "Cache-Control": "no-store" } }
     );
   }
 }
-

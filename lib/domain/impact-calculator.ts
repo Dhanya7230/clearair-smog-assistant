@@ -5,6 +5,7 @@
  */
 
 import { DirectImpact } from "@/lib/ai/schemas";
+import { EPIDEMIOLOGICAL_CONSTANTS } from "@/lib/constants";
 
 export interface HabitDefinition {
   id: string;
@@ -138,7 +139,6 @@ export interface CumulativeImpactResult {
   totalCo2eSavedKg: number;
   totalNoxSavedGrams: number;
   totalPmSavedGrams: number;
-  // Epidemiological & environmental equivalencies
   cigaretteEquivalentsAvoided: number;
   carKmOffset: number;
   treeDaysEquivalent: number;
@@ -146,7 +146,11 @@ export interface CumulativeImpactResult {
 }
 
 /**
- * Calculate cumulative personal health and community emission impacts for selected habits
+ * Calculate cumulative personal health and community emission impacts for selected habits.
+ *
+ * @param selectedHabitIds Array of adopted habit identifier strings
+ * @param period Timeframe ("daily" | "weekly" | "monthly")
+ * @returns CumulativeImpactResult containing quantitative savings and equivalencies
  */
 export function calculateCumulativeImpact(
   selectedHabitIds: string[],
@@ -172,7 +176,6 @@ export function calculateCumulativeImpact(
     };
   }
 
-  // Sum daily savings
   let dailyHealthUg = 0;
   let dailyCo2eKg = 0;
   let dailyNoxG = 0;
@@ -187,9 +190,8 @@ export function calculateCumulativeImpact(
     exposurePctSum += habit.dailyExposureReductionPct;
   }
 
-  // Compound exposure reduction (diminishing returns capped at 95%)
   const combinedExposurePct = Math.min(
-    95,
+    EPIDEMIOLOGICAL_CONSTANTS.MAX_COMPOUND_EXPOSURE_PCT,
     Math.round(100 * (1 - Math.pow(1 - exposurePctSum / (100 * selectedHabits.length), 1.2)))
   );
 
@@ -198,20 +200,23 @@ export function calculateCumulativeImpact(
   const totalNoxSavedGrams = Math.round(dailyNoxG * days * 10) / 10;
   const totalPmSavedGrams = Math.round(dailyPmG * days * 10) / 10;
 
-  // Equivalencies:
-  // Berkeley Earth formula: 1 cigarette ~ 22 µg/m³ ambient for 24h, equating to ~18-22 µg retained alveolar dose
   const cigaretteEquivalentsAvoided = Math.max(
     0,
-    Math.round((totalPm25DoseReductionUg / 20) * 10) / 10
+    Math.round(
+      (totalPm25DoseReductionUg / EPIDEMIOLOGICAL_CONSTANTS.BERKELEY_EARTH_CIGARETTE_UG_PM25) * 10
+    ) / 10
   );
 
-  // Car km offset: average passenger gasoline car produces ~0.192 kg CO2e/km
-  const carKmOffset = Math.max(0, Math.round(totalCo2eSavedKg / 0.192));
+  const carKmOffset = Math.max(
+    0,
+    Math.round(totalCo2eSavedKg / EPIDEMIOLOGICAL_CONSTANTS.PASSENGER_CAR_CO2E_KG_PER_KM)
+  );
 
-  // 1 tree absorbs ~21 kg CO2/year => ~0.0575 kg/day. Tree-days = CO2e / 0.0575
-  const treeDaysEquivalent = Math.max(0, Math.round(totalCo2eSavedKg / 0.0575));
+  const treeDaysEquivalent = Math.max(
+    0,
+    Math.round(totalCo2eSavedKg / EPIDEMIOLOGICAL_CONSTANTS.MATURE_TREE_CO2_KG_PER_DAY)
+  );
 
-  // Clean air hours gained (hours breathing clean vs polluted air)
   const cleanAirHoursGained = Math.round(days * (combinedExposurePct / 100) * 16);
 
   return {
@@ -230,21 +235,26 @@ export function calculateCumulativeImpact(
 }
 
 /**
- * Creates a DirectImpact object tailored to specific current PM2.5 levels
+ * Creates a DirectImpact object tailored to specific current PM2.5 levels.
+ *
+ * @param baseImpact Baseline direct impact metrics
+ * @param currentPm25 Real-time ambient PM2.5 concentration in µg/m³
+ * @returns DirectImpact scaled proportionally to current atmospheric burden
  */
 export function scaleDirectImpactToAqi(
   baseImpact: DirectImpact,
   currentPm25: number
 ): DirectImpact {
-  // Baseline scaling factor based on 50 µg/m³ reference
-  const scalingFactor = Math.max(0.4, Math.min(3.5, currentPm25 / 50));
-  
+  const scalingFactor = Math.max(
+    0.4,
+    Math.min(3.5, currentPm25 / EPIDEMIOLOGICAL_CONSTANTS.BASELINE_PM25_REFERENCE_UG)
+  );
+
   return {
     personalHealth: {
       pm25ExposureReductionPct: baseImpact.personalHealth.pm25ExposureReductionPct,
-      pm25InhaledDoseReductionUg: Math.round(
-        baseImpact.personalHealth.pm25InhaledDoseReductionUg * scalingFactor * 10
-      ) / 10,
+      pm25InhaledDoseReductionUg:
+        Math.round(baseImpact.personalHealth.pm25InhaledDoseReductionUg * scalingFactor * 10) / 10,
       description: baseImpact.personalHealth.description,
     },
     communityEmission: {
@@ -256,4 +266,3 @@ export function scaleDirectImpactToAqi(
     whyItWorks: baseImpact.whyItWorks,
   };
 }
-

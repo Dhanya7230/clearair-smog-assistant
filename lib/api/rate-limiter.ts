@@ -1,21 +1,25 @@
 /**
  * In-memory sliding-window rate limiter for Next.js Route Handlers.
- * Thread-safe for serverless/edge single-node runtimes with automatic cleanup.
+ * Thread-safe for serverless/edge runtimes with automatic periodic cleanup.
  */
+
+import { CACHE_CONFIG, SECURITY_CONFIG } from "@/lib/constants";
 
 interface RateLimitRecord {
   timestamps: number[];
 }
 
 const rateLimitMap = new Map<string, RateLimitRecord>();
-
-// Clean up stale entries every 5 minutes
-const CLEANUP_INTERVAL_MS = 5 * 60 * 1000;
 let lastCleanup = Date.now();
 
-function performCleanup(windowMs: number) {
+/**
+ * Periodically removes expired timestamps and empty records to conserve memory.
+ *
+ * @param windowMs Rate limit window duration in milliseconds
+ */
+function performCleanup(windowMs: number): void {
   const now = Date.now();
-  if (now - lastCleanup < CLEANUP_INTERVAL_MS) return;
+  if (now - lastCleanup < CACHE_CONFIG.RATE_LIMIT_CLEANUP_INTERVAL_MS) return;
   lastCleanup = now;
 
   const threshold = now - windowMs;
@@ -35,13 +39,17 @@ export interface RateLimitResult {
 }
 
 /**
- * Check if a client identifier (e.g. IP or session key) has exceeded rate limits.
- * Default: 30 requests per 60 seconds.
+ * Check if a client identifier (e.g. IP or session key) has exceeded allowed request limits.
+ *
+ * @param identifier Client IP or session token
+ * @param limit Maximum allowed requests per window (default from SECURITY_CONFIG)
+ * @param windowMs Window duration in milliseconds (default from SECURITY_CONFIG)
+ * @returns RateLimitResult with pass/fail status and remaining quota
  */
 export function checkRateLimit(
   identifier: string,
-  limit: number = 30,
-  windowMs: number = 60 * 1000
+  limit: number = SECURITY_CONFIG.RATE_LIMIT_MAX_REQUESTS,
+  windowMs: number = SECURITY_CONFIG.RATE_LIMIT_WINDOW_MS
 ): RateLimitResult {
   const now = Date.now();
   performCleanup(windowMs);
@@ -52,7 +60,6 @@ export function checkRateLimit(
     rateLimitMap.set(identifier, record);
   }
 
-  // Filter timestamps within current window
   const windowStart = now - windowMs;
   record.timestamps = record.timestamps.filter((ts) => ts > windowStart);
 
@@ -75,4 +82,3 @@ export function checkRateLimit(
     resetMs: windowMs,
   };
 }
-

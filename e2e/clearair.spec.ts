@@ -37,11 +37,11 @@ test.describe("ClearAir Winter Smog & Urban Air Pollution Assistant", () => {
     // 4. Test Vulnerable Groups Guidance Tabs
     const childrenTab = page.getByRole("tab", { name: /Children/i });
     await childrenTab.click();
-    await expect(page.getByText(/developing airways/i)).toBeVisible();
+    await expect(page.getByText(/per pound of body weight/i)).toBeVisible();
 
     const asthmaTab = page.getByRole("tab", { name: /Asthma & Respiratory/i });
     await asthmaTab.click();
-    await expect(page.getByText(/bronchospasms/i)).toBeVisible();
+    await expect(page.getByText(/inhaler/i).first()).toBeVisible();
 
     // 5. Test Household Profiler Form Interaction
     await expect(page.getByRole("heading", { name: /Household & Lifestyle Profiler/i })).toBeVisible();
@@ -67,7 +67,7 @@ test.describe("ClearAir Winter Smog & Urban Air Pollution Assistant", () => {
     // Check category tabs
     const iaqTab = page.getByRole("tab", { name: /Indoor Air Quality/i });
     await iaqTab.click();
-    await expect(page.getByText(/Corsi-Rosenthal|HEPA/i).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Corsi-Rosenthal|HEPA/i })).toBeVisible();
 
     // Verify Direct Impact Breakdown is visible
     await expect(page.getByText("Direct Impact Breakdown & Mechanism").first()).toBeVisible();

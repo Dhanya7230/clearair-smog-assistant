@@ -12,6 +12,8 @@ import {
   RecommendationsResponseSchema,
 } from "./schemas";
 import { scaleDirectImpactToAqi } from "@/lib/domain/impact-calculator";
+import { SECURITY_CONFIG } from "@/lib/constants";
+import { logger } from "@/lib/logger";
 
 const apiKey = process.env.GEMINI_API_KEY || "";
 const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
@@ -19,6 +21,10 @@ const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
 /**
  * Builds a strict prompt isolating user inputs within XML delimiters
  * to mitigate prompt injection.
+ *
+ * @param profile User profile preferences
+ * @param aqiData Current air quality data
+ * @returns Delimited prompt string
  */
 function buildRecommendationPrompt(profile: UserProfile, aqiData: AqiData): string {
   return `You are ClearAir AI, a Principal Atmospheric Scientist, Environmental Epidemiologist, and Clean Technology Expert.
@@ -90,6 +96,13 @@ Mandatory requirements:
 4. Output raw JSON only. Do not wrap in markdown quotes or backticks.`;
 }
 
+/**
+ * Invokes Gemini 1.5 Flash with structured JSON output enforcement.
+ *
+ * @param profile User profile inputs
+ * @param aqiData Live ambient AQI metrics
+ * @returns Validated RecommendationsResponse
+ */
 export async function callGeminiRecommendations(
   profile: UserProfile,
   aqiData: AqiData
@@ -109,7 +122,7 @@ export async function callGeminiRecommendations(
   const prompt = buildRecommendationPrompt(profile, aqiData);
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 12000); // 12s timeout
+  const timeoutId = setTimeout(() => controller.abort(), SECURITY_CONFIG.GEMINI_TIMEOUT_MS);
 
   try {
     const result = await model.generateContent(prompt);
@@ -118,14 +131,11 @@ export async function callGeminiRecommendations(
     const response = await result.response;
     const text = response.text().trim();
 
-    // Clean any markdown wrapper if present
     const cleanJson = text.replace(/^```json\s*/i, "").replace(/\s*```$/i, "");
     const parsed = JSON.parse(cleanJson);
 
-    // Validate with Zod
     const validated = RecommendationsResponseSchema.parse(parsed);
 
-    // Scale direct impacts to current live PM2.5 levels
     validated.lowEmissionRoutines = validated.lowEmissionRoutines.map((r) => ({
       ...r,
       directImpact: scaleDirectImpactToAqi(r.directImpact, aqiData.pm25),
@@ -142,7 +152,7 @@ export async function callGeminiRecommendations(
     return validated;
   } catch (error) {
     clearTimeout(timeoutId);
+    logger.warn("Gemini recommendation generation failed, propagating for fallback handling", "GeminiService");
     throw error;
   }
 }
-

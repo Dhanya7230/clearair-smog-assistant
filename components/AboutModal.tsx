@@ -1,18 +1,28 @@
 "use client";
 
 import React from "react";
-import { X, ShieldAlert, Award, BookOpen } from "lucide-react";
+import { X, BookOpen } from "lucide-react";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 interface AboutModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+/**
+ * About & Scientific Basis Modal providing peer-reviewed epidemiological context
+ * for translational metrics like Berkeley Earth cigarette equivalence and WHO thresholds.
+ *
+ * @param props Modal open state and close trigger handler
+ */
 export function AboutModal({ isOpen, onClose }: AboutModalProps) {
+  const containerRef = useFocusTrap(isOpen, onClose);
+
   if (!isOpen) return null;
 
   return (
     <div
+      ref={containerRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="about-modal-title"
@@ -26,7 +36,7 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
               id="about-modal-title"
               className="text-lg font-bold text-slate-900 dark:text-white"
             >
-              Scientific Basis & Epidemiological Standards
+              Scientific Basis &amp; Epidemiological Standards
             </h2>
           </div>
           <button
@@ -39,7 +49,7 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
           </button>
         </div>
 
-        <div className="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
           <div>
             <h3 className="font-bold text-slate-900 dark:text-white mb-1">
               1. Berkeley Earth PM2.5 Cigarette Equivalence Rule
@@ -90,4 +100,3 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
     </div>
   );
 }
-

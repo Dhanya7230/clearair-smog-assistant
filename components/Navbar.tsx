@@ -81,4 +81,3 @@ export function Navbar({ aqiData, onOpenCard, onOpenInfo }: NavbarProps) {
     </header>
   );
 }
-

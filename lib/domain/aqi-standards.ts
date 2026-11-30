@@ -58,10 +58,13 @@ export const AQI_CATEGORIES: Record<AqiRiskCategory, AqiCategoryInfo> = {
     borderColorClass: "border-amber-300",
     badgeBgClass: "bg-amber-100",
     badgeTextClass: "text-amber-950",
-    shortDescription: "Air quality is acceptable; however, sensitive individuals may experience mild effects.",
-    generalHealthAdvice: "Most people can continue normal activities. Unusually sensitive individuals should monitor symptoms.",
+    shortDescription:
+      "Air quality is acceptable; however, sensitive individuals may experience mild effects.",
+    generalHealthAdvice:
+      "Most people can continue normal activities. Unusually sensitive individuals should monitor symptoms.",
     vulnerableGuidance: {
-      children: "Safe for outdoor play, but reduce intense prolonged exertion if coughing develops.",
+      children:
+        "Safe for outdoor play, but reduce intense prolonged exertion if coughing develops.",
       elderly: "Safe for normal walks; monitor if sensitive to dust.",
       asthma: "Keep fast-acting inhalers accessible; observe any mild wheezing during exercise.",
       cardiovascular: "Generally safe; stay hydrated.",
@@ -78,12 +81,16 @@ export const AQI_CATEGORIES: Record<AqiRiskCategory, AqiCategoryInfo> = {
     borderColorClass: "border-orange-300",
     badgeBgClass: "bg-orange-100",
     badgeTextClass: "text-orange-950",
-    shortDescription: "Members of sensitive groups may experience health effects. General public is less likely to be affected.",
-    generalHealthAdvice: "Sensitive groups should reduce prolonged or heavy outdoor exertion. Shift workouts indoors or to early afternoon.",
+    shortDescription:
+      "Members of sensitive groups may experience health effects. General public is less likely to be affected.",
+    generalHealthAdvice:
+      "Sensitive groups should reduce prolonged or heavy outdoor exertion. Shift workouts indoors or to early afternoon.",
     vulnerableGuidance: {
-      children: "Avoid vigorous outdoor running during morning rush hours; recess should prefer shaded or indoor gyms.",
+      children:
+        "Avoid vigorous outdoor running during morning rush hours; recess should prefer shaded or indoor gyms.",
       elderly: "Limit strenuous gardening or long outdoor walks to when smog clears.",
-      asthma: "High alert: take preventive medication as prescribed; wear a well-fitted mask if walking outdoors.",
+      asthma:
+        "High alert: take preventive medication as prescribed; wear a well-fitted mask if walking outdoors.",
       cardiovascular: "Avoid heavy cardio outdoors; monitor chest tightness.",
     },
   },
@@ -98,13 +105,18 @@ export const AQI_CATEGORIES: Record<AqiRiskCategory, AqiCategoryInfo> = {
     borderColorClass: "border-red-400",
     badgeBgClass: "bg-red-100",
     badgeTextClass: "text-red-950",
-    shortDescription: "Everyone may begin to experience health effects; members of sensitive groups may experience more serious effects.",
-    generalHealthAdvice: "Everyone should cut back on outdoor exertion. Seal windows and run indoor air purifiers or DIY filters.",
+    shortDescription:
+      "Everyone may begin to experience health effects; members of sensitive groups may experience more serious effects.",
+    generalHealthAdvice:
+      "Everyone should cut back on outdoor exertion. Seal windows and run indoor air purifiers or DIY filters.",
     vulnerableGuidance: {
-      children: "Keep children indoors during peak morning and night hours; avoid outdoor sports completely.",
+      children:
+        "Keep children indoors during peak morning and night hours; avoid outdoor sports completely.",
       elderly: "Remain indoors in filtered rooms; avoid morning walks near traffic arteries.",
-      asthma: "High risk of acute flare-ups; wear N95/FFP2 respirator if outdoors; run HEPA air filtration.",
-      cardiovascular: "Strictly avoid outdoor physical exertion; consult doctor if fatigue or palpitations occur.",
+      asthma:
+        "High risk of acute flare-ups; wear N95/FFP2 respirator if outdoors; run HEPA air filtration.",
+      cardiovascular:
+        "Strictly avoid outdoor physical exertion; consult doctor if fatigue or palpitations occur.",
     },
   },
   very_unhealthy: {
@@ -119,11 +131,15 @@ export const AQI_CATEGORIES: Record<AqiRiskCategory, AqiCategoryInfo> = {
     badgeBgClass: "bg-purple-100",
     badgeTextClass: "text-purple-950",
     shortDescription: "Health alert: The risk of health effects is increased for everyone.",
-    generalHealthAdvice: "Stay indoors as much as possible. Keep doors and windows tightly closed. Wear certified N95/KN95 respirators if going outside.",
+    generalHealthAdvice:
+      "Stay indoors as much as possible. Keep doors and windows tightly closed. Wear certified N95/KN95 respirators if going outside.",
     vulnerableGuidance: {
-      children: "Must avoid all outdoor physical activity. Indoor school days and closed ventilation required.",
-      elderly: "Do not leave the house unless necessary. Keep air purifier running on continuous medium-high.",
-      asthma: "Critical danger zone: keep emergency inhalers at bedside. Avoid any indoor smoke (candles, incense, unvented gas).",
+      children:
+        "Must avoid all outdoor physical activity. Indoor school days and closed ventilation required.",
+      elderly:
+        "Do not leave the house unless necessary. Keep air purifier running on continuous medium-high.",
+      asthma:
+        "Critical danger zone: keep emergency inhalers at bedside. Avoid any indoor smoke (candles, incense, unvented gas).",
       cardiovascular: "Avoid all exertion. Rest in clean air sanctuary rooms.",
     },
   },
@@ -138,12 +154,16 @@ export const AQI_CATEGORIES: Record<AqiRiskCategory, AqiCategoryInfo> = {
     borderColorClass: "border-rose-700",
     badgeBgClass: "bg-rose-200",
     badgeTextClass: "text-rose-950",
-    shortDescription: "Health warning of emergency conditions: The entire population is even more likely to be affected.",
-    generalHealthAdvice: "Emergency smog alert. Everyone should avoid all physical outdoor activities. Create a sealed clean-air room at home.",
+    shortDescription:
+      "Health warning of emergency conditions: The entire population is even more likely to be affected.",
+    generalHealthAdvice:
+      "Emergency smog alert. Everyone should avoid all physical outdoor activities. Create a sealed clean-air room at home.",
     vulnerableGuidance: {
-      children: "Complete outdoor restriction. Seal door sweeps and window drafts with wet towels or tape.",
+      children:
+        "Complete outdoor restriction. Seal door sweeps and window drafts with wet towels or tape.",
       elderly: "Absolute indoor confinement with continuous HEPA/Corsi-Rosenthal air filtration.",
-      asthma: "Severe emergency risk. Have asthma action plan ready. Seek medical attention immediately if dyspnea occurs.",
+      asthma:
+        "Severe emergency risk. Have asthma action plan ready. Seek medical attention immediately if dyspnea occurs.",
       cardiovascular: "High risk of acute myocardial strain. Avoid cold air and all exertion.",
     },
   },
@@ -180,9 +200,7 @@ export function calculatePm25Aqi(pm25: number): number {
 
   for (const bp of breakpoints) {
     if (pm25 <= bp.cHigh) {
-      const aqi =
-        ((bp.iHigh - bp.iLow) / (bp.cHigh - bp.cLow)) * (pm25 - bp.cLow) +
-        bp.iLow;
+      const aqi = ((bp.iHigh - bp.iLow) / (bp.cHigh - bp.cLow)) * (pm25 - bp.cLow) + bp.iLow;
       return Math.round(aqi);
     }
   }
@@ -190,9 +208,5 @@ export function calculatePm25Aqi(pm25: number): number {
   // Beyond 500 µg/m³
   const last = breakpoints[breakpoints.length - 1];
   if (!last) return 500;
-  return Math.min(
-    999,
-    Math.round(500 + ((pm25 - last.cHigh) / (600 - last.cHigh)) * 100)
-  );
+  return Math.min(999, Math.round(500 + ((pm25 - last.cHigh) / (600 - last.cHigh)) * 100));
 }
-

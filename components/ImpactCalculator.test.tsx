@@ -22,10 +22,7 @@ describe("ImpactCalculator Component", () => {
   it("allows switching timeframe between daily, weekly, and monthly", () => {
     const handleToggle = vi.fn();
     render(
-      <ImpactCalculator
-        adoptedHabitIds={["shift-outdoor-exercise"]}
-        onToggleHabit={handleToggle}
-      />
+      <ImpactCalculator adoptedHabitIds={["shift-outdoor-exercise"]} onToggleHabit={handleToggle} />
     );
 
     const dailyBtn = screen.getByRole("radio", { name: /daily/i });
@@ -41,10 +38,7 @@ describe("ImpactCalculator Component", () => {
   it("calls onToggleHabit when checking or unchecking a habit", () => {
     const handleToggle = vi.fn();
     render(
-      <ImpactCalculator
-        adoptedHabitIds={["shift-outdoor-exercise"]}
-        onToggleHabit={handleToggle}
-      />
+      <ImpactCalculator adoptedHabitIds={["shift-outdoor-exercise"]} onToggleHabit={handleToggle} />
     );
 
     const shiftExerciseCheckbox = screen.getByLabelText(/Shift Exercise from Morning Rush/i);
@@ -53,4 +47,3 @@ describe("ImpactCalculator Component", () => {
     expect(handleToggle).toHaveBeenCalledWith("shift-outdoor-exercise");
   });
 });
-

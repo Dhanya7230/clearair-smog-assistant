@@ -78,4 +78,3 @@ describe("Impact Calculator Domain Logic", () => {
     expect(scaledLow.personalHealth.pm25InhaledDoseReductionUg).toBeLessThan(30);
   });
 });
-

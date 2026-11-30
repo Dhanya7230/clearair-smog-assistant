@@ -183,13 +183,16 @@ export function getFallbackAqiData(
     const hourDate = new Date(baseTime.getTime() + i * 3600 * 1000);
     const hourOfDay = hourDate.getHours();
     const diurnalFactor =
-      hourOfDay >= DIURNAL_FACTORS.MORNING_PEAK_START && hourOfDay <= DIURNAL_FACTORS.MORNING_PEAK_END
+      hourOfDay >= DIURNAL_FACTORS.MORNING_PEAK_START &&
+      hourOfDay <= DIURNAL_FACTORS.MORNING_PEAK_END
         ? DIURNAL_FACTORS.MORNING_MULTIPLIER
-        : hourOfDay >= DIURNAL_FACTORS.MIDDAY_DIP_START && hourOfDay <= DIURNAL_FACTORS.MIDDAY_DIP_END
-        ? DIURNAL_FACTORS.MIDDAY_MULTIPLIER
-        : hourOfDay >= DIURNAL_FACTORS.EVENING_PEAK_START && hourOfDay <= DIURNAL_FACTORS.EVENING_PEAK_END
-        ? DIURNAL_FACTORS.EVENING_MULTIPLIER
-        : 1.0;
+        : hourOfDay >= DIURNAL_FACTORS.MIDDAY_DIP_START &&
+            hourOfDay <= DIURNAL_FACTORS.MIDDAY_DIP_END
+          ? DIURNAL_FACTORS.MIDDAY_MULTIPLIER
+          : hourOfDay >= DIURNAL_FACTORS.EVENING_PEAK_START &&
+              hourOfDay <= DIURNAL_FACTORS.EVENING_PEAK_END
+            ? DIURNAL_FACTORS.EVENING_MULTIPLIER
+            : 1.0;
 
     const hPm = Math.round(pm25 * diurnalFactor * 10) / 10;
     hourly.push({

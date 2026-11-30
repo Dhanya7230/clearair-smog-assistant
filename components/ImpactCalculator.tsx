@@ -13,20 +13,14 @@ import {
   Cigarette,
   Share2,
 } from "lucide-react";
-import {
-  CORE_HABITS,
-  calculateCumulativeImpact,
-} from "@/lib/domain/impact-calculator";
+import { CORE_HABITS, calculateCumulativeImpact } from "@/lib/domain/impact-calculator";
 
 interface ImpactCalculatorProps {
   adoptedHabitIds: string[];
   onToggleHabit: (habitId: string) => void;
 }
 
-export function ImpactCalculator({
-  adoptedHabitIds,
-  onToggleHabit,
-}: ImpactCalculatorProps) {
+export function ImpactCalculator({ adoptedHabitIds, onToggleHabit }: ImpactCalculatorProps) {
   const [period, setPeriod] = useState<"daily" | "weekly" | "monthly">("weekly");
 
   const impact = calculateCumulativeImpact(adoptedHabitIds, period);
@@ -47,7 +41,8 @@ export function ImpactCalculator({
             <span>Interactive &ldquo;What-If&rdquo; Impact Simulator</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Toggle routines and IAQ interventions below to simulate cumulative health & community emission savings.
+            Toggle routines and IAQ interventions below to simulate cumulative health & community
+            emission savings.
           </p>
         </div>
 
@@ -99,7 +94,9 @@ export function ImpactCalculator({
           </span>
           <div className="mt-2 text-2xl sm:text-3xl font-black text-emerald-950 dark:text-emerald-200">
             {impact.totalCo2eSavedKg}
-            <span className="text-xs font-semibold ml-1 text-emerald-700 dark:text-emerald-400">kg</span>
+            <span className="text-xs font-semibold ml-1 text-emerald-700 dark:text-emerald-400">
+              kg
+            </span>
           </div>
           <span className="text-[11px] text-emerald-800/80 dark:text-emerald-400 mt-1 block">
             Direct combustion mitigation
@@ -113,7 +110,9 @@ export function ImpactCalculator({
           </span>
           <div className="mt-2 text-2xl sm:text-3xl font-black text-blue-950 dark:text-blue-200">
             {impact.totalNoxSavedGrams}
-            <span className="text-xs font-semibold ml-1 text-blue-700 dark:text-blue-400">grams</span>
+            <span className="text-xs font-semibold ml-1 text-blue-700 dark:text-blue-400">
+              grams
+            </span>
           </div>
           <span className="text-[11px] text-blue-800/80 dark:text-blue-400 mt-1 block">
             Stops ground-level smog formation
@@ -127,7 +126,9 @@ export function ImpactCalculator({
           </span>
           <div className="mt-2 text-2xl sm:text-3xl font-black text-purple-950 dark:text-purple-200">
             {impact.totalPmSavedGrams}
-            <span className="text-xs font-semibold ml-1 text-purple-700 dark:text-purple-400">grams</span>
+            <span className="text-xs font-semibold ml-1 text-purple-700 dark:text-purple-400">
+              grams
+            </span>
           </div>
           <span className="text-[11px] text-purple-800/80 dark:text-purple-400 mt-1 block">
             From stoves, fireplaces & driving
@@ -155,9 +156,7 @@ export function ImpactCalculator({
 
           <div className="p-3 rounded-lg bg-white/10 backdrop-blur-sm">
             <Car className="w-5 h-5 mx-auto text-blue-400 mb-1" aria-hidden="true" />
-            <div className="text-xl sm:text-2xl font-black text-white">
-              {impact.carKmOffset}
-            </div>
+            <div className="text-xl sm:text-2xl font-black text-white">{impact.carKmOffset}</div>
             <span className="text-[10px] text-slate-300 block leading-tight">
               Car Kilometers of Tailpipe Emissions Offset
             </span>
@@ -209,10 +208,7 @@ export function ImpactCalculator({
                   onChange={() => onToggleHabit(habit.id)}
                   className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
                 />
-                <label
-                  htmlFor={`habit-${habit.id}`}
-                  className="space-y-0.5 cursor-pointer flex-1"
-                >
+                <label htmlFor={`habit-${habit.id}`} className="space-y-0.5 cursor-pointer flex-1">
                   <div className="text-xs font-bold text-slate-900 dark:text-white">
                     {habit.name}
                   </div>

@@ -4,12 +4,7 @@
  * Used as primary engine or zero-latency graceful fallback when LLM API is unavailable.
  */
 
-import {
-  UserProfile,
-  AqiData,
-  RecommendationsResponse,
-  RecommendationItem,
-} from "./schemas";
+import { UserProfile, AqiData, RecommendationsResponse, RecommendationItem } from "./schemas";
 import { scaleDirectImpactToAqi } from "@/lib/domain/impact-calculator";
 
 export function generateDeterministicRecommendations(
@@ -21,12 +16,10 @@ export function generateDeterministicRecommendations(
   const hasChildren = profile.vulnerableMembers.includes("children");
   const hasAsthma = profile.vulnerableMembers.includes("asthma_respiratory");
   const hasElderly = profile.vulnerableMembers.includes("elderly");
-  const isGasCooking =
-    profile.cookingFuel === "natural_gas" || profile.cookingFuel === "lpg";
+  const isGasCooking = profile.cookingFuel === "natural_gas" || profile.cookingFuel === "lpg";
   const isDiyBudget = profile.budgetTier === "diy_ultra_low_cost";
   const isCarCommuter =
-    profile.commuteMode === "drive_alone_petrol" ||
-    profile.commuteMode === "drive_alone_diesel";
+    profile.commuteMode === "drive_alone_petrol" || profile.commuteMode === "drive_alone_diesel";
 
   // 1. Low-Emission Daily Routines
   const lowEmissionRoutines: RecommendationItem[] = [];
@@ -37,7 +30,8 @@ export function generateDeterministicRecommendations(
       id: "routine-time-shift",
       title: "Shift Essential Outdoor Activities to Early Afternoon (1:00 PM – 3:30 PM)",
       category: "low_emission_routine",
-      summary: "Avoid peak morning and evening thermal inversion windows where pollution concentrates near the ground.",
+      summary:
+        "Avoid peak morning and evening thermal inversion windows where pollution concentrates near the ground.",
       actionSteps: [
         "Reschedule morning walks, errands, or outdoor play from 7:00–9:30 AM to 1:00–3:30 PM.",
         "Keep doors and windows sealed until after midday solar heating begins dispersing ground smog.",
@@ -53,7 +47,8 @@ export function generateDeterministicRecommendations(
           personalHealth: {
             pm25ExposureReductionPct: 54,
             pm25InhaledDoseReductionUg: 38.5,
-            description: "Reduces peak alveolar particulate deposition by shifting physical activity outside the ground-level stagnation window.",
+            description:
+              "Reduces peak alveolar particulate deposition by shifting physical activity outside the ground-level stagnation window.",
           },
           communityEmission: {
             co2eReductionKg: 0,
@@ -72,7 +67,8 @@ export function generateDeterministicRecommendations(
       id: "routine-moderate-schedule",
       title: "Schedule Outdoor Exercise During Hourly AQI Dips",
       category: "low_emission_routine",
-      summary: "Monitor live midday wind dispersion to conduct outdoor exercise with minimal pulmonary burden.",
+      summary:
+        "Monitor live midday wind dispersion to conduct outdoor exercise with minimal pulmonary burden.",
       actionSteps: [
         "Check ClearAir hourly forecast for minimum PM2.5 inflection points (typically 12 PM - 3 PM).",
         "Maintain moderate aerobic intensity rather than high-intensity sprints.",
@@ -108,7 +104,8 @@ export function generateDeterministicRecommendations(
       id: "routine-commute-swap",
       title: "Implement 2-Day Neighborhood Carpool or Metro Rail Transit Swap",
       category: "low_emission_routine",
-      summary: "Cut solo vehicular miles to decrease regional tailpipe NOx and particulate concentrations.",
+      summary:
+        "Cut solo vehicular miles to decrease regional tailpipe NOx and particulate concentrations.",
       actionSteps: [
         "Coordinate with 2-3 neighborhood coworkers to pool rides for daily 15+ km commutes.",
         "Set cabin air recirculation to 'ON' inside vehicles to filter out 70% of roadway ultrafine particles.",
@@ -121,13 +118,15 @@ export function generateDeterministicRecommendations(
         personalHealth: {
           pm25ExposureReductionPct: 28,
           pm25InhaledDoseReductionUg: 14.5,
-          description: "Recirculated cabin air and reduced highway gridlock exposure lower in-transit particulate inhalation.",
+          description:
+            "Recirculated cabin air and reduced highway gridlock exposure lower in-transit particulate inhalation.",
         },
         communityEmission: {
           co2eReductionKg: 3.4,
           noxReductionGrams: 5.6,
           pmReductionGrams: 0.45,
-          description: "Avoids 18 km of single-occupancy internal combustion combustion emissions and brake-dust generation.",
+          description:
+            "Avoids 18 km of single-occupancy internal combustion combustion emissions and brake-dust generation.",
         },
         whyItWorks:
           "Internal combustion vehicles emit heavy loads of nitrogen oxides and fine soot in stop-and-go congestion. Passenger pooling decreases per-capita emissions by 66% while cabin recirculation prevents roadway ultrafine penetration.",
@@ -177,7 +176,8 @@ export function generateDeterministicRecommendations(
       id: "iaq-corsi-rosenthal-box",
       title: "Construct a High-CADR Corsi-Rosenthal Filter Box for Under $45",
       category: "iaq_hack",
-      summary: "Assemble a high-performance DIY air purifier using a 20-inch box fan and MERV-13 furnace filters.",
+      summary:
+        "Assemble a high-performance DIY air purifier using a 20-inch box fan and MERV-13 furnace filters.",
       actionSteps: [
         "Purchase one 20-inch box fan and four 20x20x1 or 20x20x2 MERV-13 filters.",
         "Form a cube with the 4 filters (arrows pointing inward) and tape edges tightly with duct or gaffer tape.",
@@ -192,7 +192,8 @@ export function generateDeterministicRecommendations(
           personalHealth: {
             pm25ExposureReductionPct: 82,
             pm25InhaledDoseReductionUg: 58.4,
-            description: "Reduces bedroom particulate levels from dangerous ambient infiltration down to clean-room standards.",
+            description:
+              "Reduces bedroom particulate levels from dangerous ambient infiltration down to clean-room standards.",
           },
           communityEmission: {
             co2eReductionKg: 0.15,
@@ -225,7 +226,8 @@ export function generateDeterministicRecommendations(
           personalHealth: {
             pm25ExposureReductionPct: 79,
             pm25InhaledDoseReductionUg: 52.0,
-            description: "Protects respiratory tract during the critical 8-hour sleeping recovery phase.",
+            description:
+              "Protects respiratory tract during the critical 8-hour sleeping recovery phase.",
           },
           communityEmission: {
             co2eReductionKg: 0.1,
@@ -255,12 +257,15 @@ export function generateDeterministicRecommendations(
       ],
       timeframe: "During Every Meal Preparation",
       costEstimate: "Zero Cost",
-      applicabilityTag: hasChildren ? "Essential for Pediatric Asthma Prevention" : "Zero-Cost IAQ Hack",
+      applicabilityTag: hasChildren
+        ? "Essential for Pediatric Asthma Prevention"
+        : "Zero-Cost IAQ Hack",
       directImpact: {
         personalHealth: {
           pm25ExposureReductionPct: 62,
           pm25InhaledDoseReductionUg: 28.5,
-          description: "Prevents indoor NO2 and ultrafine particle spikes that frequently surpass WHO 1-hour air quality guidelines.",
+          description:
+            "Prevents indoor NO2 and ultrafine particle spikes that frequently surpass WHO 1-hour air quality guidelines.",
         },
         communityEmission: {
           co2eReductionKg: 0.25,
@@ -291,7 +296,8 @@ export function generateDeterministicRecommendations(
           personalHealth: {
             pm25ExposureReductionPct: 40,
             pm25InhaledDoseReductionUg: 21.0,
-            description: "Prevents 45 µg/m³ of ambient particulate influx compared to unrestricted open windows.",
+            description:
+              "Prevents 45 µg/m³ of ambient particulate influx compared to unrestricted open windows.",
           },
           communityEmission: {
             co2eReductionKg: 0,
@@ -316,7 +322,8 @@ export function generateDeterministicRecommendations(
       id: "sustainable-eliminate-wood-burning",
       title: "Mothball Fireplaces and Deploy Infrared / Heat Pump Zoning",
       category: "sustainable_alternative",
-      summary: "Halt wood and charcoal burning to remove the single largest neighborhood particulate source.",
+      summary:
+        "Halt wood and charcoal burning to remove the single largest neighborhood particulate source.",
       actionSteps: [
         "Seal fireplace damper tightly with an inflatable chimney draft stopper.",
         "Use electric heat pumps or focused infrared ceramic space heaters in occupied rooms only.",
@@ -329,13 +336,15 @@ export function generateDeterministicRecommendations(
         personalHealth: {
           pm25ExposureReductionPct: 68,
           pm25InhaledDoseReductionUg: 45.0,
-          description: "Eliminates direct indoor leakage of carcinogenic creosote and polycyclic aromatic hydrocarbons.",
+          description:
+            "Eliminates direct indoor leakage of carcinogenic creosote and polycyclic aromatic hydrocarbons.",
         },
         communityEmission: {
           co2eReductionKg: 12.8,
           noxReductionGrams: 24.5,
           pmReductionGrams: 88.0,
-          description: "A single wood-burning evening avoided eliminates the particulate equivalent of driving a diesel vehicle 500 km.",
+          description:
+            "A single wood-burning evening avoided eliminates the particulate equivalent of driving a diesel vehicle 500 km.",
         },
         whyItWorks:
           "Wood combustion generates hundreds of times more fine particles (PM2.5) per unit of heat than clean electric heating, contributing up to 60-80% of local winter urban smog plumes.",
@@ -365,7 +374,8 @@ export function generateDeterministicRecommendations(
           co2eReductionKg: 3.8,
           noxReductionGrams: 6.2,
           pmReductionGrams: 0.12,
-          description: "Cuts household natural gas or fuel oil combustion by 12% across cold weather periods.",
+          description:
+            "Cuts household natural gas or fuel oil combustion by 12% across cold weather periods.",
         },
         whyItWorks:
           "Each 1°C reduction in indoor heating temperature yields a 6-8% reduction in fuel consumption, directly lowering neighborhood chimney NOx and particulate release during dense winter inversion nights.",
@@ -392,7 +402,8 @@ export function generateDeterministicRecommendations(
         personalHealth: {
           pm25ExposureReductionPct: 45,
           pm25InhaledDoseReductionUg: 21.0,
-          description: "Completely eliminates gas combustion byproducts (NO2, CO, benzene, ultrafine soot) in the kitchen.",
+          description:
+            "Completely eliminates gas combustion byproducts (NO2, CO, benzene, ultrafine soot) in the kitchen.",
         },
         communityEmission: {
           co2eReductionKg: 0.95,
@@ -409,7 +420,8 @@ export function generateDeterministicRecommendations(
       id: "sustainable-active-micro-mobility",
       title: "Electrified Micro-Mobility for Short Local Errands (<3 km)",
       category: "sustainable_alternative",
-      summary: "Replace cold-engine automobile trips with e-bike or e-scooter travel wearing an N95 mask.",
+      summary:
+        "Replace cold-engine automobile trips with e-bike or e-scooter travel wearing an N95 mask.",
       actionSteps: [
         "Substitute car trips under 3 km with e-bike or walking during afternoon low-AQI hours.",
         "Avoid cold-start vehicle trips which emit 5x the normal pollutants per kilometer.",
@@ -422,7 +434,8 @@ export function generateDeterministicRecommendations(
         personalHealth: {
           pm25ExposureReductionPct: 22,
           pm25InhaledDoseReductionUg: 10.5,
-          description: "Reduced exposure time when combined with N95 filtration along side streets.",
+          description:
+            "Reduced exposure time when combined with N95 filtration along side streets.",
         },
         communityEmission: {
           co2eReductionKg: 1.6,
@@ -458,4 +471,3 @@ export function generateDeterministicRecommendations(
     sustainableAlternatives,
   };
 }
-

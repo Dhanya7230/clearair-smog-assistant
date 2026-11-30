@@ -31,6 +31,13 @@ function performCleanup(windowMs: number): void {
   }
 }
 
+/**
+ * Resets the in-memory rate limit store. Useful for testing environments.
+ */
+export function resetRateLimitStore(): void {
+  rateLimitMap.clear();
+}
+
 export interface RateLimitResult {
   success: boolean;
   limit: number;

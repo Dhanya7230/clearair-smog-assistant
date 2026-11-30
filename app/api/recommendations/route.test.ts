@@ -1,8 +1,13 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { POST } from "./route";
 import { NextRequest } from "next/server";
+import * as aiService from "@/lib/ai/service";
 
 describe("POST /api/recommendations Route Handler", () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
   const validPayload = {
     profile: {
       cityName: "New Delhi",
@@ -61,6 +66,20 @@ describe("POST /api/recommendations Route Handler", () => {
     expect(json.message).toContain("Malformed JSON");
   });
 
+  it("should reject invalid schema payload with 400 Invalid Request Payload", async () => {
+    const req = new NextRequest("http://localhost:3000/api/recommendations", {
+      method: "POST",
+      body: JSON.stringify({ profile: {} }),
+      headers: { "Content-Type": "application/json" },
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(400);
+    const json = await res.json();
+    expect(json.error).toBe("Invalid Request Payload");
+    expect(json.details).toBeDefined();
+  });
+
   it("should reject oversized request body with 413 Payload Too Large", async () => {
     const oversizedBody = JSON.stringify({
       ...validPayload,
@@ -84,15 +103,17 @@ describe("POST /api/recommendations Route Handler", () => {
 
   it("should return 429 when client rate limit is exceeded", async () => {
     const ip = "192.168.1.100";
-    const requests = Array.from({ length: 32 }, () =>
-      new NextRequest("http://localhost:3000/api/recommendations", {
-        method: "POST",
-        body: JSON.stringify(validPayload),
-        headers: {
-          "Content-Type": "application/json",
-          "X-Forwarded-For": ip,
-        },
-      })
+    const requests = Array.from(
+      { length: 32 },
+      () =>
+        new NextRequest("http://localhost:3000/api/recommendations", {
+          method: "POST",
+          body: JSON.stringify(validPayload),
+          headers: {
+            "Content-Type": "application/json",
+            "X-Forwarded-For": ip,
+          },
+        })
     );
 
     let lastRes;
@@ -132,5 +153,26 @@ describe("POST /api/recommendations Route Handler", () => {
     expect(firstRoutine.directImpact.personalHealth).toBeDefined();
     expect(firstRoutine.directImpact.communityEmission).toBeDefined();
     expect(firstRoutine.directImpact.whyItWorks).toBeDefined();
+  });
+
+  it("should return 500 when recommendation service throws an unexpected exception", async () => {
+    vi.spyOn(aiService, "getPersonalizedRecommendations").mockRejectedValue(
+      new Error("Inference engine fatal crash")
+    );
+
+    const req = new NextRequest("http://localhost:3000/api/recommendations", {
+      method: "POST",
+      body: JSON.stringify(validPayload),
+      headers: {
+        "Content-Type": "application/json",
+        "X-Forwarded-For": "10.0.0.99",
+      },
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.error).toBe("Internal Server Error");
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
   });
 });

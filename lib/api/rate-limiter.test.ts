@@ -1,7 +1,11 @@
-import { describe, it, expect } from "vitest";
-import { checkRateLimit } from "./rate-limiter";
+import { describe, it, expect, beforeEach } from "vitest";
+import { checkRateLimit, resetRateLimitStore } from "./rate-limiter";
 
 describe("Rate Limiter (lib/api/rate-limiter.ts)", () => {
+  beforeEach(() => {
+    resetRateLimitStore();
+  });
+
   it("allows initial requests under the limit", () => {
     const id = `test-client-${Date.now()}-1`;
     const res1 = checkRateLimit(id, 5, 60000);
@@ -43,5 +47,14 @@ describe("Rate Limiter (lib/api/rate-limiter.ts)", () => {
     const resB = checkRateLimit(idB, 2, 60000);
     expect(resB.success).toBe(true);
     expect(resB.remaining).toBe(1);
+  });
+
+  it("resets rate limit store on resetRateLimitStore call", () => {
+    const id = "test-reset-client";
+    checkRateLimit(id, 1, 60000);
+    expect(checkRateLimit(id, 1, 60000).success).toBe(false);
+
+    resetRateLimitStore();
+    expect(checkRateLimit(id, 1, 60000).success).toBe(true);
   });
 });

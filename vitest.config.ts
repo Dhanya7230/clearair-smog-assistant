@@ -13,6 +13,29 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html"],
+      thresholds: {
+        lines: 85,
+        functions: 85,
+        branches: 80,
+        statements: 85,
+      },
+      exclude: [
+        "node_modules/**",
+        ".next/**",
+        "e2e/**",
+        "**/*.d.ts",
+        "**/*.test.{ts,tsx}",
+        "vitest.setup.ts",
+        "vitest.config.ts",
+        "playwright.config.ts",
+        "next.config.mjs",
+        "postcss.config.mjs",
+        "tailwind.config.ts",
+        "app/layout.tsx",
+        "app/error.tsx",
+        "app/not-found.tsx",
+        "app/page.tsx",
+      ],
     },
   },
   resolve: {
@@ -21,4 +44,3 @@ export default defineConfig({
     },
   },
 });
-

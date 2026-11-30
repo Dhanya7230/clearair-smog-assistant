@@ -59,9 +59,7 @@ describe("Deterministic Recommendation Fallback Engine (lib/ai/fallback.ts)", ()
   it("adapts commute swaps when user commutes alone by car", () => {
     const result = generateDeterministicRecommendations(baseProfile, highSmogAqi);
 
-    const commuteSwap = result.lowEmissionRoutines.find(
-      (r) => r.id === "routine-commute-swap"
-    );
+    const commuteSwap = result.lowEmissionRoutines.find((r) => r.id === "routine-commute-swap");
     expect(commuteSwap).toBeDefined();
     expect(commuteSwap?.directImpact.communityEmission.co2eReductionKg).toBeGreaterThan(0);
   });

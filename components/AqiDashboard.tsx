@@ -71,7 +71,13 @@ export function AqiDashboard({ aqiData, isLoading }: AqiDashboardProps) {
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 flex items-center space-x-1">
             <Clock className="w-3.5 h-3.5 inline" aria-hidden="true" />
-            <span>Updated: {new Date(aqiData.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+            <span>
+              Updated:{" "}
+              {new Date(aqiData.timestamp).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </span>
           </p>
         </div>
 

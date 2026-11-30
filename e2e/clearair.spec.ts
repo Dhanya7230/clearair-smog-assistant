@@ -13,9 +13,9 @@ test.describe("ClearAir Winter Smog & Urban Air Pollution Assistant", () => {
     // Verify main landmarks and title
     await expect(page.locator("header")).toBeVisible();
     await expect(page.locator("main")).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: /Live Air Quality Dashboard/i })
-    ).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole("heading", { name: /Live Air Quality Dashboard/i })).toBeVisible({
+      timeout: 15000,
+    });
 
     // 2. Automated WCAG Accessibility Check (axe-core)
     const accessibilityScanResults = await new AxeBuilder({ page })
@@ -44,7 +44,9 @@ test.describe("ClearAir Winter Smog & Urban Air Pollution Assistant", () => {
     await expect(page.getByText(/inhaler/i).first()).toBeVisible();
 
     // 5. Test Household Profiler Form Interaction
-    await expect(page.getByRole("heading", { name: /Household & Lifestyle Profiler/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Household & Lifestyle Profiler/i })
+    ).toBeVisible();
 
     // Update household members
     const membersInput = page.getByRole("spinbutton", { name: "Household Members" });
@@ -90,7 +92,9 @@ test.describe("ClearAir Winter Smog & Urban Air Pollution Assistant", () => {
 
     const modalDialog = page.getByRole("dialog");
     await expect(modalDialog).toBeVisible();
-    await expect(page.getByRole("heading", { name: /ClearAir Neighborhood Action Card/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /ClearAir Neighborhood Action Card/i })
+    ).toBeVisible();
     await expect(page.getByText(/Top 3 High-Impact Community Actions/i)).toBeVisible();
     await expect(page.getByText(/Emergency Household Air Safety Checklist/i)).toBeVisible();
 

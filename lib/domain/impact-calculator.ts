@@ -30,8 +30,10 @@ export const CORE_HABITS: HabitDefinition[] = [
     dailyCo2eSavedKg: 0,
     dailyNoxSavedG: 0,
     dailyPmSavedG: 0,
-    description: "Move strenuous outdoor walking or jogging from 7:00-9:00 AM to 1:00-3:00 PM when winter thermal inversions lift.",
-    evidenceMechanism: "Boundary layer height expands during peak solar irradiance, diluting ground-level particulate concentrations by 40-60% compared to stagnant nighttime inversion layers.",
+    description:
+      "Move strenuous outdoor walking or jogging from 7:00-9:00 AM to 1:00-3:00 PM when winter thermal inversions lift.",
+    evidenceMechanism:
+      "Boundary layer height expands during peak solar irradiance, diluting ground-level particulate concentrations by 40-60% compared to stagnant nighttime inversion layers.",
   },
   {
     id: "wear-n95-commute",
@@ -42,8 +44,10 @@ export const CORE_HABITS: HabitDefinition[] = [
     dailyCo2eSavedKg: 0,
     dailyNoxSavedG: 0,
     dailyPmSavedG: 0,
-    description: "Wear an electrostatically charged N95 respirator during all outdoor walking, cycling, or transit waiting times.",
-    evidenceMechanism: "NIOSH-certified N95 media captures >95% of fine and ultrafine particles (0.1-0.3 µm) via electrostatic attraction and inertial impaction, drastically reducing alveolar deposition.",
+    description:
+      "Wear an electrostatically charged N95 respirator during all outdoor walking, cycling, or transit waiting times.",
+    evidenceMechanism:
+      "NIOSH-certified N95 media captures >95% of fine and ultrafine particles (0.1-0.3 µm) via electrostatic attraction and inertial impaction, drastically reducing alveolar deposition.",
   },
   {
     id: "carpool-or-transit",
@@ -54,8 +58,10 @@ export const CORE_HABITS: HabitDefinition[] = [
     dailyCo2eSavedKg: 2.85,
     dailyNoxSavedG: 4.8,
     dailyPmSavedG: 0.35,
-    description: "Share rides with colleagues or take the train/bus for your daily 15-20 km round-trip commute.",
-    evidenceMechanism: "Passenger rail and 3-person carpools cut per-passenger fossil fuel combustion by 65-80%, mitigating both localized tailpipe NOx and tire/brake wear particulate emissions.",
+    description:
+      "Share rides with colleagues or take the train/bus for your daily 15-20 km round-trip commute.",
+    evidenceMechanism:
+      "Passenger rail and 3-person carpools cut per-passenger fossil fuel combustion by 65-80%, mitigating both localized tailpipe NOx and tire/brake wear particulate emissions.",
   },
   {
     id: "diy-corsi-rosenthal",
@@ -66,8 +72,10 @@ export const CORE_HABITS: HabitDefinition[] = [
     dailyCo2eSavedKg: 0.1,
     dailyNoxSavedG: 0,
     dailyPmSavedG: 0,
-    description: "Run a 4-MERV-13 filter box fan cube in the main bedroom where household members sleep 8 hours.",
-    evidenceMechanism: "MERV-13 filters operating at ~400-600 CFM CADR achieve multiple air changes per hour (ACH), cutting indoor PM2.5 infiltration from 75% of ambient to below 15%.",
+    description:
+      "Run a 4-MERV-13 filter box fan cube in the main bedroom where household members sleep 8 hours.",
+    evidenceMechanism:
+      "MERV-13 filters operating at ~400-600 CFM CADR achieve multiple air changes per hour (ACH), cutting indoor PM2.5 infiltration from 75% of ambient to below 15%.",
   },
   {
     id: "seal-window-drafts",
@@ -78,8 +86,10 @@ export const CORE_HABITS: HabitDefinition[] = [
     dailyCo2eSavedKg: 0.45,
     dailyNoxSavedG: 0.2,
     dailyPmSavedG: 0,
-    description: "Apply self-adhesive foam strips to window frames and draft stoppers under exterior doors.",
-    evidenceMechanism: "Reduces uncontrolled building air leakage (envelope infiltration rate), curbing passive entry of particulate-laden winter smog during high wind or inversion hours.",
+    description:
+      "Apply self-adhesive foam strips to window frames and draft stoppers under exterior doors.",
+    evidenceMechanism:
+      "Reduces uncontrolled building air leakage (envelope infiltration rate), curbing passive entry of particulate-laden winter smog during high wind or inversion hours.",
   },
   {
     id: "kitchen-exhaust-lid-cooking",
@@ -90,8 +100,10 @@ export const CORE_HABITS: HabitDefinition[] = [
     dailyCo2eSavedKg: 0.2,
     dailyNoxSavedG: 2.5,
     dailyPmSavedG: 0.15,
-    description: "Keep lids on simmering pans, turn on range exhaust 2 minutes before igniting burners, and keep it on 5 minutes after.",
-    evidenceMechanism: "Captures oil aerosolization and combustion gases (NO2, CO, PM0.1) at source capture efficiency >70%, preventing rapid spike of indoor ultrafines into living zones.",
+    description:
+      "Keep lids on simmering pans, turn on range exhaust 2 minutes before igniting burners, and keep it on 5 minutes after.",
+    evidenceMechanism:
+      "Captures oil aerosolization and combustion gases (NO2, CO, PM0.1) at source capture efficiency >70%, preventing rapid spike of indoor ultrafines into living zones.",
   },
   {
     id: "avoid-wood-fireplace",
@@ -102,8 +114,10 @@ export const CORE_HABITS: HabitDefinition[] = [
     dailyCo2eSavedKg: 14.5,
     dailyNoxSavedG: 28.0,
     dailyPmSavedG: 95.0,
-    description: "Use electric heat pump or sealed radiators instead of residential wood stoves or open fireplace logs.",
-    evidenceMechanism: "Wood combustion produces up to 100 times more fine particulate mass per megajoule than electric heating, emitting carcinogenic polycyclic aromatic hydrocarbons (PAHs) directly into neighborhood breathing zones.",
+    description:
+      "Use electric heat pump or sealed radiators instead of residential wood stoves or open fireplace logs.",
+    evidenceMechanism:
+      "Wood combustion produces up to 100 times more fine particulate mass per megajoule than electric heating, emitting carcinogenic polycyclic aromatic hydrocarbons (PAHs) directly into neighborhood breathing zones.",
   },
   {
     id: "electric-induction-swap",
@@ -114,8 +128,10 @@ export const CORE_HABITS: HabitDefinition[] = [
     dailyCo2eSavedKg: 0.85,
     dailyNoxSavedG: 8.4,
     dailyPmSavedG: 0.08,
-    description: "Use a plug-in single or double induction cooktop for daily meal prep instead of unvented natural gas or LPG burners.",
-    evidenceMechanism: "Eliminates direct methane and combustion byproducts, halting indoor NO2 peaks that exceed 200 µg/m³ during gas burner operation and trigger pediatric asthma exacerbations.",
+    description:
+      "Use a plug-in single or double induction cooktop for daily meal prep instead of unvented natural gas or LPG burners.",
+    evidenceMechanism:
+      "Eliminates direct methane and combustion byproducts, halting indoor NO2 peaks that exceed 200 µg/m³ during gas burner operation and trigger pediatric asthma exacerbations.",
   },
   {
     id: "smart-nighttime-thermostat",
@@ -126,8 +142,10 @@ export const CORE_HABITS: HabitDefinition[] = [
     dailyCo2eSavedKg: 3.2,
     dailyNoxSavedG: 5.1,
     dailyPmSavedG: 0.1,
-    description: "Lower heating setpoint by 2°C (3.6°F) at night and close heavy insulated thermal drapes at sunset.",
-    evidenceMechanism: "Reduces boiler/furnace fuel duty cycles by 10-14%, directly reducing urban neighborhood chimney combustion emissions during winter peak stagnation.",
+    description:
+      "Lower heating setpoint by 2°C (3.6°F) at night and close heavy insulated thermal drapes at sunset.",
+    evidenceMechanism:
+      "Reduces boiler/furnace fuel duty cycles by 10-14%, directly reducing urban neighborhood chimney combustion emissions during winter peak stagnation.",
   },
 ];
 

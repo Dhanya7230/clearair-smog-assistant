@@ -61,9 +61,7 @@ describe("AqiDashboard Component", () => {
   it("renders 24-hour diurnal forecast chart and guidance tabs", () => {
     render(<AqiDashboard aqiData={mockAqiData} isLoading={false} />);
 
-    expect(
-      screen.getByText(/24-Hour Forecast & Inversion Dispersion Timing/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/24-Hour Forecast & Inversion Dispersion Timing/i)).toBeInTheDocument();
     expect(screen.getByText("General Public")).toBeInTheDocument();
     expect(screen.getByText("Children")).toBeInTheDocument();
     expect(screen.getByText(/Asthma & Respiratory/i)).toBeInTheDocument();

@@ -34,7 +34,8 @@ describe("RecommendationsView Component", () => {
             pmReductionGrams: 0,
             description: "Personal exposure reduction.",
           },
-          whyItWorks: "Thermal inversions break in the afternoon as solar heating deepens the planetary boundary layer.",
+          whyItWorks:
+            "Thermal inversions break in the afternoon as solar heating deepens the planetary boundary layer.",
         },
       },
     ],
@@ -60,7 +61,8 @@ describe("RecommendationsView Component", () => {
             pmReductionGrams: 0,
             description: "Zero external combustion emissions.",
           },
-          whyItWorks: "MERV-13 electrostatic media traps sub-micron particulate matters with low airflow resistance.",
+          whyItWorks:
+            "MERV-13 electrostatic media traps sub-micron particulate matters with low airflow resistance.",
         },
       },
     ],
@@ -69,8 +71,12 @@ describe("RecommendationsView Component", () => {
         id: "alt-induction-swap",
         title: "Switch From Gas Burner to Portable Induction Cooktop",
         category: "sustainable_alternative",
-        summary: "Eliminate unvented nitrogen dioxide and ultrafine particles inside the living space.",
-        actionSteps: ["Use induction cooktop for high-heat boiling and stir-frying.", "Keep range hood on."],
+        summary:
+          "Eliminate unvented nitrogen dioxide and ultrafine particles inside the living space.",
+        actionSteps: [
+          "Use induction cooktop for high-heat boiling and stir-frying.",
+          "Keep range hood on.",
+        ],
         timeframe: "Medium Term",
         costEstimate: "$$ ($25-$100)",
         applicabilityTag: "Indoor Combustion Elimination",
@@ -86,7 +92,8 @@ describe("RecommendationsView Component", () => {
             pmReductionGrams: 3.2,
             description: "Prevents residential fossil gas combustion emissions.",
           },
-          whyItWorks: "Electromagnetic induction heats ferrous pans directly without flame combustion products.",
+          whyItWorks:
+            "Electromagnetic induction heats ferrous pans directly without flame combustion products.",
         },
       },
     ],
@@ -141,9 +148,7 @@ describe("RecommendationsView Component", () => {
 
     // Click IAQ Hacks tab
     fireEvent.click(screen.getByRole("tab", { name: /Indoor Air Quality \(IAQ\) Hacks/i }));
-    expect(
-      screen.getByText("Deploy DIY Corsi-Rosenthal Box Air Purifier")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Deploy DIY Corsi-Rosenthal Box Air Purifier")).toBeInTheDocument();
 
     // Click Sustainable Alternatives tab
     fireEvent.click(screen.getByRole("tab", { name: /Sustainable Alternatives/i }));

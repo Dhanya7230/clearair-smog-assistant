@@ -17,9 +17,7 @@ export default function NotFound() {
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
-            Page Not Found
-          </h1>
+          <h1 className="text-xl font-bold text-slate-900 dark:text-white">Page Not Found</h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             The air quality resource or page you requested could not be located.
           </p>

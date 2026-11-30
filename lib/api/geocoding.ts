@@ -151,7 +151,12 @@ export async function searchCities(query: string): Promise<CityGeocodeResult[]> 
 
         const combined = [...matchedCurated];
         for (const f of fetched) {
-          if (!combined.some((c) => Math.abs(c.latitude - f.latitude) < 0.1 && Math.abs(c.longitude - f.longitude) < 0.1)) {
+          if (
+            !combined.some(
+              (c) =>
+                Math.abs(c.latitude - f.latitude) < 0.1 && Math.abs(c.longitude - f.longitude) < 0.1
+            )
+          ) {
             combined.push(f);
           }
         }

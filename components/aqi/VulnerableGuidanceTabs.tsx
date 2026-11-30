@@ -85,14 +85,17 @@ export function VulnerableGuidanceTabs({ category }: VulnerableGuidanceTabsProps
       </div>
 
       <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-300">
-        {activeTab === "general" && <p className="leading-relaxed">{category.generalHealthAdvice}</p>}
+        {activeTab === "general" && (
+          <p className="leading-relaxed">{category.generalHealthAdvice}</p>
+        )}
         {activeTab === "children" && (
           <div className="space-y-2">
             <p className="leading-relaxed font-medium text-slate-900 dark:text-white">
               {category.vulnerableGuidance.children}
             </p>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Children breathe ~50% more air per pound of body weight, increasing vulnerability to winter morning smog.
+              Children breathe ~50% more air per pound of body weight, increasing vulnerability to
+              winter morning smog.
             </p>
           </div>
         )}
@@ -102,7 +105,8 @@ export function VulnerableGuidanceTabs({ category }: VulnerableGuidanceTabsProps
               {category.vulnerableGuidance.asthma}
             </p>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Fine soot triggers bronchospasms. Ensure quick-relief inhalers have active doses and run indoor HEPA filtration.
+              Fine soot triggers bronchospasms. Ensure quick-relief inhalers have active doses and
+              run indoor HEPA filtration.
             </p>
           </div>
         )}
@@ -112,7 +116,8 @@ export function VulnerableGuidanceTabs({ category }: VulnerableGuidanceTabsProps
               {category.vulnerableGuidance.elderly}
             </p>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Cardiovascular strain increases significantly when inhaling fine particles under cold inversion conditions.
+              Cardiovascular strain increases significantly when inhaling fine particles under cold
+              inversion conditions.
             </p>
           </div>
         )}

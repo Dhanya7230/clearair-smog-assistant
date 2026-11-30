@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     // 2. Server-side Rate Limiting (Sliding Window)
     const forwardedFor = request.headers.get("x-forwarded-for");
-    const ip = forwardedFor ? forwardedFor.split(",")[0]?.trim() ?? "127.0.0.1" : "127.0.0.1";
+    const ip = forwardedFor ? (forwardedFor.split(",")[0]?.trim() ?? "127.0.0.1") : "127.0.0.1";
 
     const rateCheck = checkRateLimit(
       ip,
@@ -44,7 +44,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error: "Too Many Requests",
-          message: "Rate limit exceeded. Please wait a moment before requesting new recommendations.",
+          message:
+            "Rate limit exceeded. Please wait a moment before requesting new recommendations.",
         },
         {
           status: 429,

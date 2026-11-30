@@ -30,14 +30,12 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
         </div>
 
         <div className="space-y-2">
-          <h1
-            id="error-title"
-            className="text-lg font-bold text-slate-900 dark:text-white"
-          >
+          <h1 id="error-title" className="text-lg font-bold text-slate-900 dark:text-white">
             Something unexpected occurred
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            ClearAir encountered a temporary issue while processing air quality guidance. Your saved preferences and habits remain safe.
+            ClearAir encountered a temporary issue while processing air quality guidance. Your saved
+            preferences and habits remain safe.
           </p>
         </div>
 

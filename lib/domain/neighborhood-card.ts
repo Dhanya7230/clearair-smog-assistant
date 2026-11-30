@@ -36,17 +36,21 @@ export function generateNeighborhoodCard(aqiData: AqiData): NeighborhoodActionCa
     ? [
         {
           title: "Enforce Zero Open Biomass / Waste Burning",
-          description: "Report and halt all leaf, garbage, and uncontained wood burning immediately.",
+          description:
+            "Report and halt all leaf, garbage, and uncontained wood burning immediately.",
           targetEmissionImpact: "Prevents up to 120g PM2.5/hour per open fire source.",
         },
         {
           title: "Carpool, Telecommute, or Transit Swaps",
-          description: "Cut non-essential vehicle trips during morning (7-10 AM) and evening (6-9 PM) inversion peaks.",
-          targetEmissionImpact: "Cuts localized combustion NOx by ~4.8g per 15km vehicle trip avoided.",
+          description:
+            "Cut non-essential vehicle trips during morning (7-10 AM) and evening (6-9 PM) inversion peaks.",
+          targetEmissionImpact:
+            "Cuts localized combustion NOx by ~4.8g per 15km vehicle trip avoided.",
         },
         {
           title: "Idle Reduction at Schools & Commercial Drop-offs",
-          description: "Turn off vehicle engines while parked outside school zones and market plazas.",
+          description:
+            "Turn off vehicle engines while parked outside school zones and market plazas.",
           targetEmissionImpact: "Prevents concentrated ground-level exhaust plumes near children.",
         },
       ]
@@ -92,7 +96,13 @@ export function generateNeighborhoodCard(aqiData: AqiData): NeighborhoodActionCa
   ];
 
   const riskSeverity =
-    aqiData.aqi > 200 ? "critical" : aqiData.aqi > 150 ? "high" : isModerateOrHigher ? "medium" : "low";
+    aqiData.aqi > 200
+      ? "critical"
+      : aqiData.aqi > 150
+        ? "high"
+        : isModerateOrHigher
+          ? "medium"
+          : "low";
 
   const shareableSummaryText = `🚨 CleanAir Neighborhood Alert for ${aqiData.locationName}:
 Current AQI is ${aqiData.aqi} (${categoryInfo.label}, PM2.5: ${Math.round(aqiData.pm25)} µg/m³).
@@ -117,4 +127,3 @@ Check your indoor air safety plan and protect vulnerable family members today!`;
     shareableSummaryText,
   };
 }
-

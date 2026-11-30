@@ -46,4 +46,3 @@ describe("Neighborhood Action Card Generation", () => {
     expect(card.top3CommunityActions[0]?.title).toContain("Consolidate Errands");
   });
 });
-

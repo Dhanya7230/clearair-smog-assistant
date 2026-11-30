@@ -121,7 +121,8 @@ export function HouseholdProfiler({
             <span>Household & Lifestyle Profiler</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Personalizes recommendations to your home structure, vulnerable family members, and commute. Zero unnecessary PII stored.
+            Personalizes recommendations to your home structure, vulnerable family members, and
+            commute. Zero unnecessary PII stored.
           </p>
         </div>
 
@@ -189,7 +190,9 @@ export function HouseholdProfiler({
 
           {/* Quick Preset Buttons */}
           <div className="flex flex-wrap items-center gap-1.5 mt-2">
-            <span className="text-[11px] text-slate-700 dark:text-slate-300 font-bold">Quick Select:</span>
+            <span className="text-[11px] text-slate-700 dark:text-slate-300 font-bold">
+              Quick Select:
+            </span>
             {CURATED_CITIES.slice(0, 5).map((city) => (
               <button
                 key={city.name}
@@ -344,9 +347,7 @@ export function HouseholdProfiler({
             <select
               id="budget-tier"
               value={profile.budgetTier}
-              onChange={(e) =>
-                setProfile({ ...profile, budgetTier: e.target.value as BudgetTier })
-              }
+              onChange={(e) => setProfile({ ...profile, budgetTier: e.target.value as BudgetTier })}
               className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-medium text-slate-900 dark:text-white"
             >
               <option value="diy_ultra_low_cost">Low-Cost DIY (Corsi-Rosenthal Box &lt;$45)</option>

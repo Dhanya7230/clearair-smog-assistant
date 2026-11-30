@@ -139,7 +139,8 @@ describe("Zod Validation Schemas", () => {
               pmReductionGrams: 0.1,
               description: "Zero combustion.",
             },
-            whyItWorks: "Induction heats cookware electromagnetically with zero gas combustion byproducts.",
+            whyItWorks:
+              "Induction heats cookware electromagnetically with zero gas combustion byproducts.",
           },
         },
       ],
@@ -148,4 +149,3 @@ describe("Zod Validation Schemas", () => {
     expect(RecommendationsResponseSchema.parse(validResponse)).toBeDefined();
   });
 });
-

@@ -28,9 +28,8 @@ export function RecommendationsView({
   adoptedHabitIds,
   onToggleHabit,
 }: RecommendationsViewProps) {
-  const [activeCategory, setActiveCategory] = useState<RecommendationCategory>(
-    "low_emission_routine"
-  );
+  const [activeCategory, setActiveCategory] =
+    useState<RecommendationCategory>("low_emission_routine");
 
   if (isLoading || !recommendations) {
     return (
@@ -73,7 +72,9 @@ export function RecommendationsView({
               <span>Personalized Action Engine</span>
             </h2>
             <span className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-cyan-300">
-              {recommendations.source === "gemini" ? "Gemini 1.5 Flash AI" : "Calibrated Rule Engine"}
+              {recommendations.source === "gemini"
+                ? "Gemini 1.5 Flash AI"
+                : "Calibrated Rule Engine"}
             </span>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">

@@ -1,9 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  getAqiCategory,
-  calculatePm25Aqi,
-  AQI_CATEGORIES,
-} from "./aqi-standards";
+import { getAqiCategory, calculatePm25Aqi, AQI_CATEGORIES } from "./aqi-standards";
 
 describe("AQI Standards and Breakpoints", () => {
   it("should categorize standard EPA AQI values correctly", () => {
@@ -46,4 +42,3 @@ describe("AQI Standards and Breakpoints", () => {
     expect(hazardous.vulnerableGuidance.cardiovascular).toBeDefined();
   });
 });
-

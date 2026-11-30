@@ -15,8 +15,10 @@ import { scaleDirectImpactToAqi } from "@/lib/domain/impact-calculator";
 import { SECURITY_CONFIG } from "@/lib/constants";
 import { logger } from "@/lib/logger";
 
-const apiKey = process.env.GEMINI_API_KEY || "";
-const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
+function getGenAIClient(): GoogleGenerativeAI | null {
+  const apiKey = process.env.GEMINI_API_KEY || "";
+  return apiKey ? new GoogleGenerativeAI(apiKey) : null;
+}
 
 /**
  * Builds a strict prompt isolating user inputs within XML delimiters
@@ -107,7 +109,8 @@ export async function callGeminiRecommendations(
   profile: UserProfile,
   aqiData: AqiData
 ): Promise<RecommendationsResponse> {
-  if (!genAI || !apiKey) {
+  const genAI = getGenAIClient();
+  if (!genAI) {
     throw new Error("GEMINI_API_KEY is not configured");
   }
 
@@ -152,7 +155,10 @@ export async function callGeminiRecommendations(
     return validated;
   } catch (error) {
     clearTimeout(timeoutId);
-    logger.warn("Gemini recommendation generation failed, propagating for fallback handling", "GeminiService");
+    logger.warn(
+      "Gemini recommendation generation failed, propagating for fallback handling",
+      "GeminiService"
+    );
     throw error;
   }
 }

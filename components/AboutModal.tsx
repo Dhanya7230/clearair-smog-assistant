@@ -32,10 +32,7 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
         <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-800">
           <div className="flex items-center space-x-2">
             <BookOpen className="w-5 h-5 text-blue-600 dark:text-cyan-400" aria-hidden="true" />
-            <h2
-              id="about-modal-title"
-              className="text-lg font-bold text-slate-900 dark:text-white"
-            >
+            <h2 id="about-modal-title" className="text-lg font-bold text-slate-900 dark:text-white">
               Scientific Basis &amp; Epidemiological Standards
             </h2>
           </div>
@@ -55,7 +52,10 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
               1. Berkeley Earth PM2.5 Cigarette Equivalence Rule
             </h3>
             <p>
-              Inhaling 22 µg/m³ of ambient PM2.5 over a 24-hour period delivers a systemic particulate dose approximately equivalent to smoking 1 cigarette (Muller &amp; Rohde, Berkeley Earth). ClearAir quantifies your personal habit savings using this peer-reviewed translational metric.
+              Inhaling 22 µg/m³ of ambient PM2.5 over a 24-hour period delivers a systemic
+              particulate dose approximately equivalent to smoking 1 cigarette (Muller &amp; Rohde,
+              Berkeley Earth). ClearAir quantifies your personal habit savings using this
+              peer-reviewed translational metric.
             </p>
           </div>
 
@@ -64,7 +64,9 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
               2. Diurnal Boundary Layer &amp; Inversion Physics
             </h3>
             <p>
-              Winter nocturnal radiation inversions trap vehicle exhaust and heating smoke within 50–150 meters of the surface. Daytime solar heating expands the mixing layer by early afternoon, causing a 40–60% natural dilution in surface particulate density.
+              Winter nocturnal radiation inversions trap vehicle exhaust and heating smoke within
+              50–150 meters of the surface. Daytime solar heating expands the mixing layer by early
+              afternoon, causing a 40–60% natural dilution in surface particulate density.
             </p>
           </div>
 
@@ -73,7 +75,9 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
               3. Corsi-Rosenthal Box Filtration Dynamics
             </h3>
             <p>
-              Developed by environmental engineers Dr. Richard Corsi and Jim Rosenthal, a cube of 4 MERV-13 filters paired with a 20&quot; box fan achieves 400–600 CFM clean air delivery rate (CADR) for under $45, matching commercial HEPA units costing over $500.
+              Developed by environmental engineers Dr. Richard Corsi and Jim Rosenthal, a cube of 4
+              MERV-13 filters paired with a 20&quot; box fan achieves 400–600 CFM clean air delivery
+              rate (CADR) for under $45, matching commercial HEPA units costing over $500.
             </p>
           </div>
 
@@ -82,7 +86,9 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
               4. WHO 2021 Global Air Quality Guidelines
             </h3>
             <p>
-              The World Health Organization (WHO) benchmarks safe 24-hour PM2.5 exposure at 15 µg/m³, PM10 at 45 µg/m³, and NO2 at 25 µg/m³. ClearAir measures real-time exposure multiples against these health criteria.
+              The World Health Organization (WHO) benchmarks safe 24-hour PM2.5 exposure at 15
+              µg/m³, PM10 at 45 µg/m³, and NO2 at 25 µg/m³. ClearAir measures real-time exposure
+              multiples against these health criteria.
             </p>
           </div>
         </div>

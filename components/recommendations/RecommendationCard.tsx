@@ -25,11 +25,7 @@ interface RecommendationCardProps {
  *
  * @param props Card properties including item data, adoption state, and toggle handler
  */
-export function RecommendationCard({
-  item,
-  isAdopted,
-  onToggleHabit,
-}: RecommendationCardProps) {
+export function RecommendationCard({ item, isAdopted, onToggleHabit }: RecommendationCardProps) {
   const [isExpanded, setIsExpanded] = useState<boolean>(true);
 
   return (
@@ -55,9 +51,7 @@ export function RecommendationCard({
               <span>{item.timeframe}</span>
             </span>
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-white pt-1">
-            {item.title}
-          </h3>
+          <h3 className="text-base font-bold text-slate-900 dark:text-white pt-1">{item.title}</h3>
         </div>
 
         {/* Adopt Habit Toggle Button */}

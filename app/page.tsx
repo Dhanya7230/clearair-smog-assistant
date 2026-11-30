@@ -95,16 +95,16 @@ function ClearAirApp() {
         />
 
         {/* Section 4: Interactive "What-If" Impact Simulator */}
-        <ImpactCalculator
-          adoptedHabitIds={adoptedHabitIds}
-          onToggleHabit={toggleHabit}
-        />
+        <ImpactCalculator adoptedHabitIds={adoptedHabitIds} onToggleHabit={toggleHabit} />
       </main>
 
       {/* Footer */}
       <footer className="w-full border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p>© {new Date().getFullYear()} ClearAir. Grounded in EPA, WHO &amp; Berkeley Earth Epidemiological Standards.</p>
+          <p>
+            © {new Date().getFullYear()} ClearAir. Grounded in EPA, WHO &amp; Berkeley Earth
+            Epidemiological Standards.
+          </p>
           <div className="flex items-center space-x-4">
             <button
               type="button"
@@ -132,10 +132,7 @@ function ClearAirApp() {
       />
 
       {/* About & Standards Modal */}
-      <AboutModal
-        isOpen={isAboutModalOpen}
-        onClose={() => setIsAboutModalOpen(false)}
-      />
+      <AboutModal isOpen={isAboutModalOpen} onClose={() => setIsAboutModalOpen(false)} />
     </div>
   );
 }

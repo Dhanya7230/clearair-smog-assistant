@@ -33,47 +33,25 @@ describe("NeighborhoodActionCardModal Component", () => {
 
   it("does not render into the DOM when isOpen is false", () => {
     const { container } = render(
-      <NeighborhoodActionCardModal
-        aqiData={mockAqiData}
-        isOpen={false}
-        onClose={vi.fn()}
-      />
+      <NeighborhoodActionCardModal aqiData={mockAqiData} isOpen={false} onClose={vi.fn()} />
     );
     expect(container.firstChild).toBeNull();
   });
 
   it("renders modal dialog, title, and action card details when open", () => {
-    render(
-      <NeighborhoodActionCardModal
-        aqiData={mockAqiData}
-        isOpen={true}
-        onClose={vi.fn()}
-      />
-    );
+    render(<NeighborhoodActionCardModal aqiData={mockAqiData} isOpen={true} onClose={vi.fn()} />);
 
     const dialog = screen.getByRole("dialog");
     expect(dialog).toBeInTheDocument();
     expect(dialog).toHaveAttribute("aria-modal", "true");
-    expect(
-      screen.getByText("ClearAir Neighborhood Action Card")
-    ).toBeInTheDocument();
+    expect(screen.getByText("ClearAir Neighborhood Action Card")).toBeInTheDocument();
     expect(screen.getByText("320")).toBeInTheDocument();
-    expect(
-      screen.getByText(/Top 3 High-Impact Community Actions/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Emergency Household Air Safety Checklist/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Top 3 High-Impact Community Actions/i)).toBeInTheDocument();
+    expect(screen.getByText(/Emergency Household Air Safety Checklist/i)).toBeInTheDocument();
   });
 
   it("copies alert text to clipboard when clicking copy button", () => {
-    render(
-      <NeighborhoodActionCardModal
-        aqiData={mockAqiData}
-        isOpen={true}
-        onClose={vi.fn()}
-      />
-    );
+    render(<NeighborhoodActionCardModal aqiData={mockAqiData} isOpen={true} onClose={vi.fn()} />);
 
     const copyBtn = screen.getByRole("button", { name: /Copy Alert Text/i });
     fireEvent.click(copyBtn);
@@ -83,13 +61,7 @@ describe("NeighborhoodActionCardModal Component", () => {
   });
 
   it("triggers window.print when clicking print card button", () => {
-    render(
-      <NeighborhoodActionCardModal
-        aqiData={mockAqiData}
-        isOpen={true}
-        onClose={vi.fn()}
-      />
-    );
+    render(<NeighborhoodActionCardModal aqiData={mockAqiData} isOpen={true} onClose={vi.fn()} />);
 
     const printBtn = screen.getByRole("button", { name: /Print Card/i });
     fireEvent.click(printBtn);
@@ -100,11 +72,7 @@ describe("NeighborhoodActionCardModal Component", () => {
   it("calls onClose when close button is clicked or Escape key pressed", () => {
     const handleClose = vi.fn();
     render(
-      <NeighborhoodActionCardModal
-        aqiData={mockAqiData}
-        isOpen={true}
-        onClose={handleClose}
-      />
+      <NeighborhoodActionCardModal aqiData={mockAqiData} isOpen={true} onClose={handleClose} />
     );
 
     const closeBtn = screen.getByLabelText(/close action card modal/i);

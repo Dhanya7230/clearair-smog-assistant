@@ -27,15 +27,9 @@ export function AccessibilityProvider({ children }: { children: React.ReactNode 
     <AnnouncerContext.Provider value={{ announce }}>
       {children}
       {/* Live Region for Screen Readers */}
-      <div
-        aria-live="polite"
-        aria-atomic="true"
-        className="sr-only"
-        role="status"
-      >
+      <div aria-live="polite" aria-atomic="true" className="sr-only" role="status">
         {announcement}
       </div>
     </AnnouncerContext.Provider>
   );
 }
-

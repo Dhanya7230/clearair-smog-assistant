@@ -31,10 +31,14 @@ export function PollutantGrid({ pm25, pm10, no2, o3 }: PollutantGridProps) {
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
             {Math.round(pm25)}
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400 ml-1">µg/m³</span>
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-400 ml-1">
+              µg/m³
+            </span>
           </div>
         </div>
-        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">Fine combustion soot (alveolar penetration)</p>
+        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">
+          Fine combustion soot (alveolar penetration)
+        </p>
       </div>
 
       {/* PM10 */}
@@ -48,10 +52,14 @@ export function PollutantGrid({ pm25, pm10, no2, o3 }: PollutantGridProps) {
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
             {Math.round(pm10)}
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400 ml-1">µg/m³</span>
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-400 ml-1">
+              µg/m³
+            </span>
           </div>
         </div>
-        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">Coarse road dust &amp; resuspended particles</p>
+        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">
+          Coarse road dust &amp; resuspended particles
+        </p>
       </div>
 
       {/* NO2 */}
@@ -65,10 +73,14 @@ export function PollutantGrid({ pm25, pm10, no2, o3 }: PollutantGridProps) {
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
             {Math.round(no2)}
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400 ml-1">µg/m³</span>
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-400 ml-1">
+              µg/m³
+            </span>
           </div>
         </div>
-        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">Vehicle exhaust &amp; gas burner byproduct</p>
+        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">
+          Vehicle exhaust &amp; gas burner byproduct
+        </p>
       </div>
 
       {/* O3 */}
@@ -82,10 +94,14 @@ export function PollutantGrid({ pm25, pm10, no2, o3 }: PollutantGridProps) {
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
             {Math.round(o3)}
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400 ml-1">µg/m³</span>
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-400 ml-1">
+              µg/m³
+            </span>
           </div>
         </div>
-        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">Photochemical smog oxidant</p>
+        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">
+          Photochemical smog oxidant
+        </p>
       </div>
     </div>
   );

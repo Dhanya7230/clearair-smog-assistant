@@ -16,3 +16,4 @@ playwright-report/
 
 # typescript
 *.tsbuildinfo
+coverage/

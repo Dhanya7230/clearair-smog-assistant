@@ -123,7 +123,9 @@ export function NeighborhoodActionCardModal({
                 </h1>
               </div>
               <div className="flex items-center space-x-3 text-xs text-slate-500 mt-1">
-                <span>Location: <strong>{cardData.locationName}</strong></span>
+                <span>
+                  Location: <strong>{cardData.locationName}</strong>
+                </span>
                 <span>•</span>
                 <span className="flex items-center space-x-1">
                   <Calendar className="w-3 h-3 inline" aria-hidden="true" />
@@ -135,7 +137,9 @@ export function NeighborhoodActionCardModal({
             {/* AQI Badge */}
             <div className="flex items-center space-x-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-500 block">Current AQI</span>
+                <span className="text-[10px] uppercase font-bold text-slate-500 block">
+                  Current AQI
+                </span>
                 <span className="text-3xl font-black text-slate-900 dark:text-white leading-none">
                   {cardData.aqiValue}
                 </span>

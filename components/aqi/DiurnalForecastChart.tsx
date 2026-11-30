@@ -38,7 +38,7 @@ export function DiurnalForecastChart({ hourly }: DiurnalForecastChartProps) {
           const hourCategory = getAqiCategory(item.aqi);
           const heightPct = Math.min(100, Math.max(15, Math.round((item.aqi / 300) * 100)));
           const hourLabel = item.time.includes("T")
-            ? item.time.split("T")[1]?.slice(0, 5) ?? `${idx}:00`
+            ? (item.time.split("T")[1]?.slice(0, 5) ?? `${idx}:00`)
             : `${idx}:00`;
 
           return (
@@ -60,7 +60,9 @@ export function DiurnalForecastChart({ hourly }: DiurnalForecastChartProps) {
                   aria-hidden="true"
                 />
               </div>
-              <span className="text-[10px] text-slate-600 dark:text-slate-400 mt-1 font-mono">{hourLabel}</span>
+              <span className="text-[10px] text-slate-600 dark:text-slate-400 mt-1 font-mono">
+                {hourLabel}
+              </span>
             </div>
           );
         })}

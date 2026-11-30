@@ -4,11 +4,7 @@
  * calls Gemini LLM when available, and falls back to deterministic engine gracefully.
  */
 
-import {
-  UserProfile,
-  AqiData,
-  RecommendationsResponse,
-} from "./schemas";
+import { UserProfile, AqiData, RecommendationsResponse } from "./schemas";
 import { callGeminiRecommendations } from "./gemini";
 import { generateDeterministicRecommendations } from "./fallback";
 import { CACHE_CONFIG } from "@/lib/constants";
@@ -68,7 +64,10 @@ export async function getPersonalizedRecommendations(
       });
       return geminiResult;
     } catch (err) {
-      logger.warn("Gemini call timed out or failed. Activating deterministic fallback engine.", "RecommendationService");
+      logger.warn(
+        "Gemini call timed out or failed. Activating deterministic fallback engine.",
+        "RecommendationService"
+      );
     }
   }
 

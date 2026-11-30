@@ -38,11 +38,7 @@ export const VentilationSetupEnum = z.enum([
 ]);
 export type VentilationSetup = z.infer<typeof VentilationSetupEnum>;
 
-export const BudgetTierEnum = z.enum([
-  "diy_ultra_low_cost",
-  "moderate",
-  "commercial_premium",
-]);
+export const BudgetTierEnum = z.enum(["diy_ultra_low_cost", "moderate", "commercial_premium"]);
 export type BudgetTier = z.infer<typeof BudgetTierEnum>;
 
 export const HomeTypeEnum = z.enum([
@@ -181,4 +177,3 @@ export const CityGeocodeResultSchema = z.object({
   admin1: z.string().optional(),
 });
 export type CityGeocodeResult = z.infer<typeof CityGeocodeResultSchema>;
-
